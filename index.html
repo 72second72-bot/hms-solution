@@ -271,6 +271,24 @@
   /* 좁은 화면에서 메뉴를 여는 단추. 넓은 화면에서는 쓰지 않는다. */
   .menu-btn { display: none; }
   .menu-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  /* 블로그로 가는 단추. 바깥 사이트(새 창)라 메뉴 칸과 달리 테두리를 둘러 단추로 보이게 한다.
+     높이는 메뉴 칸 · 밝기 고르기와 같은 40px 이다(글 24 + 위아래 7 + 테두리 1). */
+  header nav a.nav-blog {
+    display: inline-flex; align-items: center; gap: 5px; margin-left: 6px; padding: 7px 12px;
+    border: 1px solid var(--soft-border); background: var(--surface); color: var(--soft-text); font-weight: 600;
+  }
+  header nav a.nav-blog:hover { background: var(--soft); color: var(--soft-text); }
+  header nav a.nav-blog .ext { flex: none; }
+  /* 화면에는 보이지 않고 화면 읽기 프로그램만 읽는 글('(새 창)' 같은 것) */
+  .sr-only {
+    position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  /* 키보드로 옮겨 다닐 때의 초점 표시. 소개 페이지(solution.css 의 a:focus-visible)와 같은 파란 2px 테두리를
+     머리 메뉴 · 블로그 단추 · 밝기 고르기 · 함께 읽을 글 카드 · 꼬리 링크에도 둔다(쪽마다 초점 모양이 같게). */
+  header nav a:focus-visible, .theme-pick button:focus-visible, .read:focus-visible, footer a:focus-visible {
+    outline: 2px solid var(--blue); outline-offset: 2px;
+  }
 
   /* 밝게 / 어둡게 고르는 자리. 프로그램의 설정 창과 같은 세 가지를 준다. */
   .theme-pick {
@@ -592,6 +610,23 @@
   }
   .book-list a:hover { background: var(--soft); color: var(--soft-text); }
 
+  /* 함께 읽을 글 — 실무 노하우 글과 블로그로 가는 카드 둘. 안내서 카드와 같은 바탕 · 테두리 · 그림자를 쓴다.
+     블로그 카드는 바깥 사이트라 새 창으로 열고, 꼬리표 옆에 바깥 화살표를 붙인다. */
+  .reads { margin-top: 36px; }
+  .reads h3 { margin: 0; font-size: 18px; font-weight: 700; }
+  .reads-grid { margin-top: 14px; display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .read {
+    display: block; padding: 20px 24px; border-radius: var(--r-card); text-decoration: none;
+    background: var(--surface); border: 1px solid var(--rule); box-shadow: var(--shadow);
+    transition: box-shadow .18s ease, border-color .18s ease, transform .18s ease;
+  }
+  .read:hover { box-shadow: var(--shadow-lift); border-color: var(--soft-border); transform: translateY(-2px); }
+  .read .r-k { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 700; color: var(--soft-text); letter-spacing: .02em; }
+  .read .r-t { display: block; margin-top: 4px; font-size: 17px; font-weight: 700; color: var(--ink); line-height: 1.45; }
+  .read .r-s { display: block; margin-top: 6px; font-size: 14.5px; color: var(--ink-soft); }
+  .read .r-go { display: block; margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--soft-text); }
+  @media (max-width: 900px) { .reads-grid { grid-template-columns: minmax(0, 1fr); } }
+
   /* ── 새 소식 ───────────────────────────────────────────── */
   .news { margin-top: 32px; display: grid; gap: 0; }
   .news-foot { margin-top: 16px; }
@@ -738,11 +773,42 @@
   /* 머리가 붙어 있어 앵커로 뛰면 제목이 가린다. 그만큼 미리 띄운다. */
   main [id] { scroll-margin-top: 76px; }
 
+  /*
+    머리 메뉴를 단추로 접는 폭(1100px 이하). 메뉴 칸 일곱 · 블로그 단추 · 밝기 고르기가 한 줄에 서는 화면 폭을
+    2026-11-16 에 재어 보니 Pretendard 로 그리면 1015px, 글꼴을 못 받아 맑은 고딕으로 그리면 1092px 부터였다
+    (맑은 고딕은 이름 · 블로그 단추 · 밝기 고르기가 5~14px 씩 넓다). 그래서 둘 다 한 줄에 서는 1100 에서 접는다.
+    메뉴 칸을 더하면 다시 잰다(칸 하나가 53~93px 이다). 소개 페이지 · 실무 노하우 글(solutions/solution.css)도
+    같은 폭에서 접는다 — 바꿀 때는 함께 바꾼다(아래 메뉴 스크립트의 matchMedia 도).
+    menu-ready 는 머리 바로 뒤의 메뉴 스크립트가 제대로 돌았을 때만 붙는다 - 스크립트가 없거나 멈추면
+    예전처럼 링크가 줄에 서고(760 이하는 아래 규칙대로 숨긴다) 메뉴가 통째로 사라지는 일이 없다.
+  */
+  @media (max-width: 1100px) {
+    header nav a { padding: 8px 10px; font-size: 13.5px; }
+    html.menu-ready .menu-btn {
+      display: inline-flex; margin-left: auto; align-items: center; gap: 6px; height: 40px; padding: 0 12px;
+      border: 1px solid var(--rule); border-radius: var(--r-btn); background: var(--surface-alt); color: var(--ink);
+      font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+    }
+    html.menu-ready header nav {
+      position: absolute; top: 100%; left: 0; right: 0; margin: 0;
+      display: none; flex-direction: column; align-items: stretch; gap: 2px;
+      padding: 8px 24px 16px; background: var(--surface);
+      border-bottom: 1px solid var(--rule); box-shadow: var(--shadow-lift);
+    }
+    html.menu-ready header nav.open { display: flex; }
+    html.menu-ready header nav a { display: block; padding: 11px 12px; font-size: 15.5px; }
+    /* 패널 안에서는 밑줄 대신 바탕으로 지금 칸을 표시한다(세로 목록이라 밑줄이 어색하다). */
+    html.menu-ready header nav a[aria-current] { background: var(--soft); }
+    html.menu-ready header nav a[aria-current]::after { display: none; }
+    /* 블로그는 목록 아래에 단추 모양 그대로 둔다(바깥 사이트라는 표시). */
+    html.menu-ready header nav a.nav-blog { display: inline-flex; align-self: flex-start; margin: 10px 0 0; padding: 9px 14px; }
+    html.menu-ready .theme-pick { margin: 10px 0 0; align-self: flex-start; }
+    html.menu-ready header nav .theme-pick button { min-height: 40px; padding: 0 14px; }
+  }
   @media (max-width: 900px) {
     .sheets, .books { grid-template-columns: 1fr; }
     .book-full .book-list { grid-template-columns: 1fr; }
     .item { grid-template-columns: 1fr; gap: 6px; }
-    header nav a { padding: 8px 10px; font-size: 13.5px; }
     .hero-in { padding: 52px 0 48px; }
     section { padding: 52px 0; }
     .wrap { width: calc(100% - 36px); }
@@ -755,28 +821,10 @@
     .step:not(:last-child)::after { top: 40px; bottom: -14px; left: 15px; right: auto; width: 2px; height: auto; }
     .ask-ways { grid-template-columns: 1fr; }
 
-    /* 메뉴는 단추로 연다. 이름 · 메뉴 · 밝기 셋이 한 줄에 들어가지 않아 밝기 고르기도 메뉴 패널
-       안으로 들어간다. menu-ready 는 머리 바로 뒤의 메뉴 스크립트가 제대로 돌았을 때만 붙는다 -
-       스크립트가 없거나 멈추면 예전처럼 링크가 줄에 서고(760 이하는 아래 규칙대로 숨긴다)
-       메뉴가 통째로 사라지는 일이 없다. */
-    html.menu-ready .menu-btn {
-      display: inline-flex; margin-left: auto; align-items: center; gap: 6px; height: 40px; padding: 0 12px;
-      border: 1px solid var(--rule); border-radius: var(--r-btn); background: var(--surface-alt); color: var(--ink);
-      font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
-    }
-    html.menu-ready header nav {
-      position: absolute; top: 100%; left: 0; right: 0; margin: 0;
-      display: none; flex-direction: column; align-items: stretch; gap: 2px;
-      padding: 8px 18px 16px; background: var(--surface);
-      border-bottom: 1px solid var(--rule); box-shadow: var(--shadow-lift);
-    }
-    html.menu-ready header nav.open { display: flex; }
-    html.menu-ready header nav a { display: block; padding: 11px 12px; font-size: 15.5px; }
-    /* 패널 안에서는 밑줄 대신 바탕으로 지금 마디를 표시한다(세로 목록이라 밑줄이 어색하다). */
-    html.menu-ready header nav a[aria-current] { background: var(--soft); }
-    html.menu-ready header nav a[aria-current]::after { display: none; }
-    html.menu-ready .theme-pick { margin: 10px 0 0; align-self: flex-start; }
-    html.menu-ready header nav .theme-pick button { min-height: 40px; padding: 0 14px; }
+    /* 머리 줄도 본문(.wrap)과 같은 좌우 18px 로 — 이름의 로고가 아래 글과 같은 세로줄에 선다.
+       접힌 메뉴 패널의 안쪽 여백도 함께 맞춘다. 메뉴를 접는 규칙은 바로 위 덩어리에 있다. */
+    header .bar { width: calc(100% - 36px); }
+    html.menu-ready header nav { padding-left: 18px; padding-right: 18px; }
   }
   /* 태블릿 세로(641~900) 는 카드 두 칸. 접혀서 짧아진 카드를 한 칸으로 세우면 오른쪽이 텅 빈다. */
   @media (min-width: 641px) and (max-width: 900px) {
@@ -838,9 +886,10 @@
       <a href="#screens">화면</a>
       <a href="#get">받는 법</a>
       <a href="#guides">사용 안내서</a>
-      <a href="howto/">방법 글</a>
+      <a href="howto/">실무 노하우</a>
       <a href="#news">새 소식</a>
       <a href="#ask">문의</a>
+      <a class="nav-blog" href="https://hms-solution.tistory.com/" target="_blank" rel="noopener">블로그<svg class="ext" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5h5v5M9.5 2.5 3 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> (새 창)</span></a>
       <div class="theme-pick" role="group" aria-label="화면 밝기">
         <button type="button" data-theme-set="light" aria-pressed="false">밝게</button>
         <button type="button" data-theme-set="dark" aria-pressed="false">어둡게</button>
@@ -850,7 +899,7 @@
   </div>
 </header>
 <script>
-  /* 폰 메뉴. 900px 이하에서 메뉴 단추로 연다.
+  /* 폰 메뉴. 1100px 이하에서 메뉴 단추로 연다.
 
      머리 바로 뒤에 따로 둔다. 아래 접기 스크립트가 멈춰도 메뉴는 살아 있어야 하고,
      첫 화면을 그리기 전에 menu-ready 가 붙어야 링크 줄이 잠깐 보였다 사라지지 않는다.
@@ -885,7 +934,7 @@
       if (nav.classList.contains("open") && !head.contains(e.target)) setMenu(false);
     });
     if (window.matchMedia) {
-      var narrow = matchMedia("(max-width: 900px)");
+      var narrow = matchMedia("(max-width: 1100px)");
       var shut = function () { setMenu(false); };
       if (narrow.addEventListener) narrow.addEventListener("change", shut);
       else if (narrow.addListener) narrow.addListener(shut);
@@ -1265,6 +1314,23 @@
           </div>
         </details>
       </div>
+      <div class="reads">
+        <h3>함께 읽을 글</h3>
+        <div class="reads-grid">
+          <a class="read" href="howto/">
+            <span class="r-k">실무 노하우</span>
+            <span class="r-t">캐드 · GIS 실무에서 자주 막히는 일을 푸는 법</span>
+            <span class="r-s">다른 프로그램으로 푸는 방법을 먼저 적은 글입니다. 첫 글은 캐드 도면 좌표계를 5174 에서 5186 으로 바꾸는 법입니다.</span>
+            <span class="r-go">글 목록 보기 →</span>
+          </a>
+          <a class="read" href="https://hms-solution.tistory.com/" target="_blank" rel="noopener">
+            <span class="r-k">블로그<svg class="ext" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5h5v5M9.5 2.5 3 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="r-t">솔루션을 공개 자료에 적용해 본 결과</span>
+            <span class="r-s">공개 자료로 솔루션을 직접 돌려 본 결과와 쓰는 법을 차례로 올립니다.</span>
+            <span class="r-go">블로그 열기 →<span class="sr-only"> (새 창)</span></span>
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1280,9 +1346,9 @@
         <div class="item">
           <time datetime="2026-11-12">2026-11-12</time>
           <div>
-            <h4>방법 글 시작<span class="new">첫 글 · 캐드 좌표계 바꾸기</span></h4>
+            <h4>실무 노하우 글 시작<span class="new">첫 글 · 캐드 좌표계 바꾸기</span></h4>
             <p>실무에서 자주 막히는 일을 HMS 없이도 따라 하실 수 있게 차례대로 정리하는 글을 엽니다.
-               첫 글은 캐드 도면의 좌표계를 5174 에서 5186 으로 바꾸는 법입니다. 위 메뉴의 '방법 글'에서 보실 수 있습니다.</p>
+               첫 글은 캐드 도면의 좌표계를 5174 에서 5186 으로 바꾸는 법입니다. 위 메뉴의 '실무 노하우'에서 보실 수 있습니다.</p>
           </div>
         </div>
         <div class="item">

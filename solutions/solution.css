@@ -146,6 +146,33 @@ header nav a:hover { background: var(--soft); color: var(--soft-text); }
 .theme-pick button:hover { color: var(--ink); }
 .theme-pick button[aria-pressed="true"] { background: var(--surface); color: var(--soft-text); box-shadow: var(--shadow); }
 
+/* 지금 있는 칸 · 메뉴 단추. 홈페이지의 머리와 같은 모양이다 — 소개 페이지는 '솔루션', 실무 노하우 글 · 목록은
+   '실무 노하우' 칸에 aria-current 를 적어 둔다(목록은 자기 자신으로 가는 링크라 "page", 나머지는 지금 있는 갈래라 "true").
+   넓은 화면은 글자 아래 파란 줄, 접힌 메뉴 안은 옅은 파랑 바탕.
+   굵기는 바꾸지 않는다 - 바꾸면 글자 폭이 달라져 메뉴 전체가 옆으로 움찔한다. */
+header nav a { position: relative; }
+header nav a[aria-current] { color: var(--soft-text); }
+header nav a[aria-current]::after {
+  content: ""; position: absolute; left: 14px; right: 14px; bottom: 2px; height: 2px;
+  border-radius: 1px; background: var(--blue);
+}
+/* 좁은 화면에서 메뉴를 여는 단추. 넓은 화면에서는 쓰지 않는다. */
+.menu-btn { display: none; }
+.menu-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+/* 블로그로 가는 단추. 바깥 사이트(새 창)라 메뉴 칸과 달리 테두리를 둘러 단추로 보이게 한다.
+   높이는 메뉴 칸 · 밝기 고르기와 같은 40px 이다(글 24 + 위아래 7 + 테두리 1). */
+header nav a.nav-blog {
+  display: inline-flex; align-items: center; gap: 5px; margin-left: 6px; padding: 7px 12px;
+  border: 1px solid var(--soft-border); background: var(--surface); color: var(--soft-text); font-weight: 600;
+}
+header nav a.nav-blog:hover { background: var(--soft); color: var(--soft-text); }
+header nav a.nav-blog .ext { flex: none; }
+/* 화면에는 보이지 않고 화면 읽기 프로그램만 읽는 글('(새 창)' 같은 것) */
+.sr-only {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
 /* ── 첫 화면 ─────────────────────────────────────────────── */
 .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--rule); }
 /* 바탕의 필지 그림. 홈페이지와 같은 그림을 같은 진하기로 깐다. */
@@ -334,9 +361,41 @@ footer a.who:hover { color: var(--blue); text-decoration-color: currentColor; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 
 /* ── 좁은 화면 ─────────────────────────────────────────────── */
+/*
+  머리 메뉴를 단추로 접는 폭(1100px 이하). 메뉴 칸 일곱 · 블로그 단추 · 밝기 고르기가 한 줄에 서는 화면 폭을
+  2026-11-16 에 재어 보니 Pretendard 로 그리면 1015px, 글꼴을 못 받아 맑은 고딕으로 그리면 1092px 부터였다
+  (맑은 고딕은 이름 · 블로그 단추 · 밝기 고르기가 5~14px 씩 넓다). 그래서 둘 다 한 줄에 서는 1100 에서 접는다.
+  메뉴 칸을 더하면 다시 잰다(칸 하나가 53~93px 이다). 홈페이지(hms-home.html)도 같은 폭에서 접는다 — 바꿀 때는 함께 바꾼다
+  (페이지마다 머리 뒤에 있는 메뉴 스크립트의 matchMedia 도).
+  menu-ready 는 머리 바로 뒤의 메뉴 스크립트가 제대로 돌았을 때만 붙는다 - 스크립트가 없거나 멈추면
+  예전처럼 링크가 줄에 서고(760 이하는 아래 규칙대로 숨긴다) 메뉴가 통째로 사라지는 일이 없다.
+*/
+@media (max-width: 1100px) {
+  header nav a { padding: 8px 10px; font-size: 13.5px; }
+  html.menu-ready .menu-btn {
+    display: inline-flex; margin-left: auto; align-items: center; gap: 6px; height: 40px; padding: 0 12px;
+    border: 1px solid var(--rule); border-radius: var(--r-btn); background: var(--surface-alt); color: var(--ink);
+    font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+  }
+  html.menu-ready header nav {
+    position: absolute; top: 100%; left: 0; right: 0; margin: 0;
+    display: none; flex-direction: column; align-items: stretch; gap: 2px;
+    padding: 8px 24px 16px; background: var(--surface);
+    border-bottom: 1px solid var(--rule); box-shadow: var(--shadow-lift);
+  }
+  html.menu-ready header nav.open { display: flex; }
+  html.menu-ready header nav a { display: block; padding: 11px 12px; font-size: 15.5px; }
+  /* 패널 안에서는 밑줄 대신 바탕으로 지금 칸을 표시한다(세로 목록이라 밑줄이 어색하다). */
+  html.menu-ready header nav a[aria-current] { background: var(--soft); }
+  html.menu-ready header nav a[aria-current]::after { display: none; }
+  /* 블로그는 목록 아래에 단추 모양 그대로 둔다(바깥 사이트라는 표시). */
+  html.menu-ready header nav a.nav-blog { display: inline-flex; align-self: flex-start; margin: 10px 0 0; padding: 9px 14px; }
+  html.menu-ready .theme-pick { margin: 10px 0 0; align-self: flex-start; }
+  html.menu-ready header nav .theme-pick button { min-height: 40px; padding: 0 14px; }
+}
 @media (max-width: 900px) {
   .wrap, header .bar { width: calc(100% - 36px); }
-  header nav a { padding: 8px 10px; font-size: 13.5px; }
+  html.menu-ready header nav { padding-left: 18px; padding-right: 18px; }
   .hero-in { grid-template-columns: minmax(0, 1fr); padding: 22px 0 44px; }
   main section { padding: 48px 0; }
   .books { grid-template-columns: minmax(0, 1fr); }
