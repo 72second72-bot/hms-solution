@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>HMS 솔루션 — 실무 노하우 · 새 소식</title>
+    <link>https://hms-eng-solution.vercel.app/</link>
+    <description>캐드 · 지적 · 토지 실무의 되풀이 작업을 자동화하는 무료 프로그램 HMS 솔루션의 실무 노하우 글과 새 소식입니다.</description>
+    <language>ko</language>
+    <lastBuildDate>Thu, 12 Nov 2026 00:00:00 +0900</lastBuildDate>
+    <atom:link href="https://hms-eng-solution.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>캐드 도면 좌표계 5174 를 5186 으로 바꾸는 법</title>
+      <link>https://hms-eng-solution.vercel.app/howto/cad-coordinate-5174-to-5186.html</link>
+      <guid isPermaLink="true">https://hms-eng-solution.vercel.app/howto/cad-coordinate-5174-to-5186.html</guid>
+      <pubDate>Thu, 12 Nov 2026 00:00:00 +0900</pubDate>
+      <description>베셀 계열 EPSG:5174 캐드 도면을 세계측지계 EPSG:5186 으로 바꾸는 법입니다. 좌표 이동과 다른 점, 같은 점이 약 10만 m 옮겨지는 까닭, AutoCAD Map 3D · QGIS 로 바꾸는 순서와 바꾼 뒤 확인할 것을 정리했습니다.</description>
+    </item>
+    <item>
+      <title>실무 노하우 글 시작 — 첫 글 · 캐드 좌표계 바꾸기</title>
+      <link>https://hms-eng-solution.vercel.app/howto/</link>
+      <guid isPermaLink="false">tag:hms-eng-solution.vercel.app,2026-11-12:news/1</guid>
+      <pubDate>Thu, 12 Nov 2026 00:00:00 +0900</pubDate>
+      <description>실무에서 자주 막히는 일을 HMS 없이도 따라 하실 수 있게 차례대로 정리하는 글을 엽니다. 첫 글은 캐드 도면의 좌표계를 5174 에서 5186 으로 바꾸는 법입니다. 위 메뉴의 '실무 노하우'에서 보실 수 있습니다.</description>
+    </item>
+    <item>
+      <title>솔루션별 소개 페이지 공개 — 구글 · 네이버 검색 등록</title>
+      <link>https://hms-eng-solution.vercel.app/#news</link>
+      <guid isPermaLink="false">tag:hms-eng-solution.vercel.app,2026-11-11:news/1</guid>
+      <pubDate>Wed, 11 Nov 2026 00:00:00 +0900</pubDate>
+      <description>아홉 솔루션마다 무엇을 넣으면 무엇이 나오는지, 쓰는 순서와 자주 묻는 질문을 한 페이지에 담았습니다. 위 솔루션 카드에서 이름을 누르시면 열립니다. 구글과 네이버 검색에도 이 사이트를 등록했습니다.</description>
+    </item>
+    <item>
+      <title>지오코딩 (PNU·주소·좌표 변환) — 새 솔루션</title>
+      <link>https://hms-eng-solution.vercel.app/solutions/geocoder.html</link>
+      <guid isPermaLink="false">tag:hms-eng-solution.vercel.app,2026-09-06:news/2</guid>
+      <pubDate>Sun, 06 Sep 2026 00:00:00 +0900</pubDate>
+      <description>주소 · PNU · 좌표 가운데 하나만 있으면 나머지를 채웁니다. 엑셀 · CSV · SHP · ZIP 을 넣으면 채워진 엑셀과 위치점 SHP, 그 필지의 연속지적도 SHP, CAD 지적도 DXF 가 나옵니다.</description>
+    </item>
+    <item>
+      <title>CAD 지적도·현황도·토지조서 제작 2.7 · 부동산 공시가격 4.12 · 브이월드 1.3</title>
+      <link>https://hms-eng-solution.vercel.app/#news</link>
+      <guid isPermaLink="false">tag:hms-eng-solution.vercel.app,2026-09-06:news/1</guid>
+      <pubDate>Sun, 06 Sep 2026 00:00:00 +0900</pubDate>
+      <description>지적도 제작은 구역계만 넣어 브이월드 연속지적도를 받고, 편입토지조서 양식의 엑셀 조서까지 만듭니다(이름도 바뀌었습니다). 공시가격은 최근 1 · 3 · 5 · 10년 중 고르고, 브이월드 내려받기는 토지 · 행정구역까지 45종을 받습니다.</description>
+    </item>
+    <item>
+      <title>PPT 이미지 맞춰 넣기 — 새 솔루션</title>
+      <link>https://hms-eng-solution.vercel.app/solutions/ppt-image.html</link>
+      <guid isPermaLink="false">tag:hms-eng-solution.vercel.app,2026-08-25:news/1</guid>
+      <pubDate>Tue, 25 Aug 2026 00:00:00 +0900</pubDate>
+      <description>슬라이드에 기준 그림 하나만 잡으면, 고른 이미지들을 같은 자리 · 같은 크기 · 같은 잘라내기로 넣습니다. 모자라면 슬라이드를 새로 만들어 이어서 넣습니다.</description>
+    </item>
+    <item>
+      <title>Solution Center 첫 공개 — 여섯 솔루션과 함께</title>
+      <link>https://hms-eng-solution.vercel.app/#news</link>
+      <guid isPermaLink="false">tag:hms-eng-solution.vercel.app,2026-08-13:news/1</guid>
+      <pubDate>Thu, 13 Aug 2026 00:00:00 +0900</pubDate>
+      <description>솔루션을 하나씩 받지 않고 한자리에서 골라 쓰도록 만든 프로그램입니다. 설치와 갱신, 사용자 인증을 모두 여기서 합니다. 함께 열린 여섯 가지 — CAD 지적도·토지현황도 제작(지금의 지적도·현황도·토지조서 제작), CAD 도면 병합, AutoCAD 좌표변환, 건축물대장 조서 작성, 부동산 공시가격 조회 · 수집, 주제도 SHP 속성 코드 입력.</description>
+    </item>
+  </channel>
+</rss>

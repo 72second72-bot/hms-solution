@@ -2,3 +2,7 @@ User-agent: *
 Allow: /
 
 Sitemap: https://hms-eng-solution.vercel.app/sitemap.xml
+
+# 다음 웹마스터도구 소유 확인 자리(2026-11-20 준비).
+# webmaster.daum.net 에 사이트를 등록하면 확인 줄 한 줄(DaumWebMasterTool 로 시작)을 준다.
+# 그 줄을 이 주석 바로 아래에 고치지 말고 그대로 붙인다. 받기 전에는 비워 둔다.
