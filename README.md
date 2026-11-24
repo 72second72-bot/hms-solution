@@ -58,7 +58,7 @@ releases/latest/download/HMS-Solution-Center-Setup.exe
 |---|---|
 | `hms-center-guide.pdf` | Solution Center 사용 안내서 |
 | `hms-solutions-guide.pdf` | 업무 효율화 솔루션 안내서 (9종 묶음) |
-| `solution-cad-cadastral.pdf` | CAD 지적도 · 토지현황도 제작 |
+| `solution-cad-cadastral.pdf` | 지적도·토지현황도 만들기 |
 | `solution-dxf-merge.pdf` | CAD 도면 병합 |
 | `solution-coord-trans.pdf` | AutoCAD 좌표변환 |
 | `solution-building-register.pdf` | 건축물대장 조서 작성 |

@@ -5,8 +5,22 @@
     <link>https://hms-eng-solution.vercel.app/</link>
     <description>캐드 · 지적 · 토지 실무의 되풀이 작업을 자동화하는 무료 프로그램 HMS 솔루션의 실무 노하우 글과 새 소식입니다.</description>
     <language>ko</language>
-    <lastBuildDate>Thu, 12 Nov 2026 00:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 24 Nov 2026 00:00:00 +0900</lastBuildDate>
     <atom:link href="https://hms-eng-solution.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>편입토지조서 만들기 — 새 솔루션</title>
+      <link>https://hms-eng-solution.vercel.app/solutions/land-schedule.html</link>
+      <guid isPermaLink="false">tag:hms-eng-solution.vercel.app,2026-11-24:news/2</guid>
+      <pubDate>Tue, 24 Nov 2026 00:00:00 +0900</pubDate>
+      <description>직접 그리신 구역계 · 도로 · 도시계획시설 SHP 를 여러 개 넣으시면 시설마다 편입토지조서를 만듭니다. 엑셀 한 권에 모든 시설을 합친 [1. 총괄] 과 시설마다 한 장씩 담습니다. 지적도 솔루션에서 만들던 편입토지조서는 이제 여기서 만듭니다.</description>
+    </item>
+    <item>
+      <title>지적도·토지현황도 만들기 4.6 — 새 이름</title>
+      <link>https://hms-eng-solution.vercel.app/solutions/cadastral-map.html</link>
+      <guid isPermaLink="false">tag:hms-eng-solution.vercel.app,2026-11-24:news/1</guid>
+      <pubDate>Tue, 24 Nov 2026 00:00:00 +0900</pubDate>
+      <description>이름을 '지적도·토지현황도·토지조서 만들기' 에서 '지적도·토지현황도 만들기' 로 바꾸었습니다. 편입토지조서는 새 솔루션 [편입토지조서 만들기] 로 옮겼고, 브이월드에서 받을 범위를 구역계 · 필지 목록(엑셀) · 행정구역(시·군·구 · 읍·면·동) 가운데 고르실 수 있습니다.</description>
+    </item>
     <item>
       <title>캐드 도면 좌표계 5174 를 5186 으로 바꾸는 법</title>
       <link>https://hms-eng-solution.vercel.app/howto/cad-coordinate-5174-to-5186.html</link>
@@ -54,7 +68,7 @@
       <link>https://hms-eng-solution.vercel.app/#news</link>
       <guid isPermaLink="false">tag:hms-eng-solution.vercel.app,2026-08-13:news/1</guid>
       <pubDate>Thu, 13 Aug 2026 00:00:00 +0900</pubDate>
-      <description>솔루션을 하나씩 받지 않고 한자리에서 골라 쓰도록 만든 프로그램입니다. 설치와 갱신, 사용자 인증을 모두 여기서 합니다. 함께 열린 여섯 가지 — CAD 지적도·토지현황도 제작(지금의 지적도·현황도·토지조서 제작), CAD 도면 병합, AutoCAD 좌표변환, 건축물대장 조서 작성, 부동산 공시가격 조회 · 수집, 주제도 SHP 속성 코드 입력.</description>
+      <description>솔루션을 하나씩 받지 않고 한자리에서 골라 쓰도록 만든 프로그램입니다. 설치와 갱신, 사용자 인증을 모두 여기서 합니다. 함께 열린 여섯 가지 — CAD 지적도·토지현황도 제작(지금의 지적도·토지현황도 만들기), CAD 도면 병합, AutoCAD 좌표변환, 건축물대장 조서 작성, 부동산 공시가격 조회 · 수집, 주제도 SHP 속성 코드 입력.</description>
     </item>
   </channel>
 </rss>
