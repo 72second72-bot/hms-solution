@@ -5,8 +5,15 @@
     <link>https://hms-eng-solution.vercel.app/</link>
     <description>캐드 · 지적 · 토지 실무의 되풀이 작업을 자동화하는 무료 프로그램 HMS 솔루션의 실무 노하우 글과 새 소식입니다.</description>
     <language>ko</language>
-    <lastBuildDate>Tue, 24 Nov 2026 00:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 00:00:00 +0900</lastBuildDate>
     <atom:link href="https://hms-eng-solution.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>지적도·토지현황도 만들기 4.7 — QGIS 용 파일</title>
+      <link>https://hms-eng-solution.vercel.app/solutions/cadastral-map.html</link>
+      <guid isPermaLink="false">tag:hms-eng-solution.vercel.app,2026-12-01:news/1</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0900</pubDate>
+      <description>3단계 [QGIS 용] 칸의 [GPKG · QGZ 도 함께 만들기] 를 켜시면 도면과 같은 이름의 GPKG · QGZ 를 함께 만듭니다. QGZ 를 QGIS 에서 여시면 범례 색 · 지번 · 구역계가 도면과 같은 모양으로 보이고, 맨 아래에 브이월드 백지도가 깔립니다. 구역계 둘레의 필지(주변 지적)도 회색으로 함께 그릴 수 있고, 만드는 방식은 폴리선(DXF) 하나로 정리했습니다(MPOLYGON 방식은 더 쓰지 않습니다).</description>
+    </item>
     <item>
       <title>편입토지조서 만들기 — 새 솔루션</title>
       <link>https://hms-eng-solution.vercel.app/solutions/land-schedule.html</link>

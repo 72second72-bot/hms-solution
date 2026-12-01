@@ -6,7 +6,7 @@
 (function(){var l=location;if(l.hostname==="72second72-bot.github.io")l.replace("https://hms-eng-solution.vercel.app"+(l.pathname.replace(/^\/hms-solution(?=\/|$)/,"")||"/")+l.search+l.hash)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>지적도·토지현황도 만들기 — 연속지적도 캐드 변환 | HMS 솔루션(HMS Solution)</title>
-<meta name="description" content="연속지적도 SHP 를 넣거나 구역계 · 행정구역으로 필지를 브이월드에서 받아, 지번이 필지에 맞춰 놓인 캐드 지적도(DXF)와 지목별로 칠한 토지현황도를 만드는 무료 프로그램입니다.">
+<meta name="description" content="연속지적도 SHP 를 넣거나 구역계 · 행정구역으로 필지를 브이월드에서 받아, 지번이 필지에 맞춰 놓인 캐드 지적도(DXF)와 지목별로 칠한 토지현황도를 만드는 무료 프로그램입니다. QGIS 프로젝트도 함께 만들 수 있습니다.">
 <link rel="canonical" href="https://hms-eng-solution.vercel.app/solutions/cadastral-map.html">
 <link rel="icon" type="image/png" href="../favicon.png">
 
@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="HMS Solution">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="지적도·토지현황도 만들기 — 연속지적도 캐드 변환">
-<meta property="og:description" content="연속지적도 SHP 를 넣거나 구역계 · 행정구역으로 필지를 브이월드에서 받아, 지번이 필지에 맞춰 놓인 캐드 지적도(DXF)와 지목별로 칠한 토지현황도를 만드는 무료 프로그램입니다.">
+<meta property="og:description" content="연속지적도 SHP 를 넣거나 구역계 · 행정구역으로 필지를 브이월드에서 받아, 지번이 필지에 맞춰 놓인 캐드 지적도(DXF)와 지목별로 칠한 토지현황도를 만드는 무료 프로그램입니다. QGIS 프로젝트도 함께 만들 수 있습니다.">
 <meta property="og:url" content="https://hms-eng-solution.vercel.app/solutions/cadastral-map.html">
 <meta property="og:image" content="https://hms-eng-solution.vercel.app/og.png">
 <meta property="og:image:alt" content="HMS Solution">
@@ -37,7 +37,7 @@
       "@id": "https://hms-eng-solution.vercel.app/solutions/cadastral-map.html#software",
       "name": "지적도·토지현황도 만들기",
       "alternateName": "HMS Cadastral and Land Status Map Builder",
-      "description": "연속지적도 SHP 를 넣거나 구역계 · 행정구역으로 필지를 브이월드에서 받아, 지번이 필지에 맞춰 놓인 캐드 지적도(DXF)와 지목별로 칠한 토지현황도를 만드는 무료 프로그램입니다.",
+      "description": "연속지적도 SHP 를 넣거나 구역계 · 행정구역으로 필지를 브이월드에서 받아, 지번이 필지에 맞춰 놓인 캐드 지적도(DXF)와 지목별로 칠한 토지현황도를 만드는 무료 프로그램입니다. QGIS 프로젝트도 함께 만들 수 있습니다.",
       "url": "https://hms-eng-solution.vercel.app/solutions/cadastral-map.html",
       "applicationCategory": "DesignApplication",
       "operatingSystem": "Windows 10, Windows 11",
@@ -62,8 +62,8 @@
     {
       "@type": "FAQPage",
       "mainEntity": [
-        { "@type": "Question", "name": "연속지적도 SHP 를 CAD 지적도 DXF 로 변환할 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "네. 지적 SHP 나 ZIP 을 넣으시면 필지 경계와 지번이 레이어로 나뉜 DXF 가 나옵니다. 기본인 폴리선 방식은 캐드를 띄우지 않고 바로 만들어 100필지에 약 1초, 10,000필지에 약 2분이 걸립니다." } },
-        { "@type": "Question", "name": "필지 하나를 객체 하나로 만들 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "만드는 방식에서 MPOLYGON 방식을 고르시면 필지 하나가 객체 하나로 만들어집니다. 이 방식은 AutoCAD Map 3D 가 있어야 하며 100필지에 약 30초가 걸립니다. 도면은 두 방식 모두 DXF 로 나오며, DWG 가 필요하시면 AutoCAD 에서 열어 다른 이름으로 저장하시면 됩니다." } },
+        { "@type": "Question", "name": "연속지적도 SHP 를 CAD 지적도 DXF 로 변환할 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "네. 지적 SHP 나 ZIP 을 넣으시면 캐드를 띄우지 않고 필지 경계와 지번이 레이어로 나뉜 DXF 를 바로 만들며, 100필지에 약 1초, 10,000필지에 약 2분이 걸립니다. DWG 가 필요하시면 캐드에서 열어 다른 이름으로 저장하시면 됩니다." } },
+        { "@type": "Question", "name": "만든 지적도를 QGIS 에서도 열 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "네. 3단계 [QGIS 용] 칸의 [GPKG · QGZ 도 함께 만들기]를 켜시면 도면과 같은 이름의 .gpkg 와 .qgz 가 같은 폴더에 생기며, 만들 때는 QGIS 가 없어도 됩니다. .qgz 를 QGIS 에서 여시면 범례 색 · 해치 · 지번 · 구역계가 도면과 같은 모양으로 보이고, 맨 아래에 브이월드 백지도가 바탕으로 깔립니다." } },
         { "@type": "Question", "name": "토지이용현황도를 만들 때도 쓸 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "네. 토지현황도의 구분 기준을 지목별로 고르시면 갈래마다 색을 달리 칠하고 범례까지 그린 도면이 나옵니다. 이용상황처럼 도형에 없는 값은 그 값이 든 엑셀이나 SHP 를 붙여 나누는 기준으로 쓰실 수 있습니다." } },
         { "@type": "Question", "name": "읍면동 하나 전체의 지적도도 만들 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "네. 받을 범위에서 행정구역을 고르시고 시·도와 시·군·구, 필요한 읍·면·동을 고르시면 그 안의 연속지적도를 받아 도면을 만듭니다. 받기 전에 넓이와 필지 수, 걸리는 시간을 어림해 알려 드리고 확인을 받습니다." } },
         { "@type": "Question", "name": "브이월드에서 받은 필지로 만든 지적도는 얼마나 정확한가요?", "acceptedAnswer": { "@type": "Answer", "text": "연속지적도는 도해 자료라 측량으로 정한 실제 경계와 다를 수 있고, 면적도 참고값입니다. 지방자치단체나 한국국토정보공사(LX)에서 받으신 지적 파일이 있으시면 그것을 넣으시는 편이 가장 정확합니다." } }
@@ -156,7 +156,7 @@
     <div class="hero-text">
       <div class="tag">S-02 · HMS Cadastral and Land Status Map Builder</div>
       <h1><span style="white-space: nowrap">지적도·토지현황도</span> 만들기</h1>
-      <p class="lead">HMS 지적도는 필지 경계와 지번을 레이어로 나눠 그린 캐드 도면과, 지목 · 소유별로 칠한 토지현황도를 한 창에서 만듭니다.</p>
+      <p class="lead">HMS 지적도는 필지 경계와 지번을 레이어로 나눠 그린 캐드 도면과, 지목 · 소유별로 칠한 토지현황도를 한 창에서 만듭니다. 도면과 같은 모양으로 QGIS 에서 열리는 파일도 함께 만들 수 있습니다.</p>
       <div class="dl-line">
         <a class="dl" href="https://github.com/72second72-bot/hms-solution/releases/latest/download/HMS-Solution-Center-Setup.exe" data-dl="center-setup">
           <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
@@ -181,7 +181,7 @@
         <div class="arrow" aria-hidden="true">→</div>
         <div>
           <div class="k">나오는 것</div>
-          <div class="v">레이어가 나뉜 지적도 · 토지현황도 DXF</div>
+          <div class="v">레이어가 나뉜 지적도 · 토지현황도 DXF, QGIS 용 GPKG · QGZ (선택)</div>
           <p class="n">지적선과 지번은 ##지적 · ##지번 레이어로 나뉘어 캐드 도면층 목록 맨 위에 놓입니다.</p>
         </div>
       </div>
@@ -201,16 +201,16 @@
           <p>지번은 리습 없이 자동으로 입력됩니다. 필지의 모양과 기울기를 재어 그 안에 들어가는 크기로, 필지가 누운 방향에 맞춰 놓이므로 도면만 보고도 땅의 넓고 좁음을 가늠할 수 있습니다.</p>
         </article>
         <article class="use">
-          <h3>구역계만 있고 지적 파일이 없을 때</h3>
-          <p>[브이월드에서 받기]를 고르고 구역계를 넣은 뒤 [브이월드에서 지적 공간정보 가져오기]를 누르시면 구역에 걸치는 연속지적도를 받아 입력 파일로 넣습니다. 캐드에서 선과 호를 이어 그린 구역계도 면으로 이어 읽습니다.</p>
-        </article>
-        <article class="use">
-          <h3>필지 목록이나 행정구역으로 도면이 필요할 때</h3>
-          <p>PNU 나 소재지 · 지번이 적힌 필지 목록 엑셀을 넣으시면 그 필지만 받아 옵니다. 행정구역을 고르시면 시·군·구나 읍·면·동 안의 연속지적도를 받으며, 받기 전에 넓이와 필지 수를 어림해 알려 드립니다.</p>
+          <h3>지적 파일 없이 필지를 받아 쓸 때</h3>
+          <p>[브이월드에서 받기]를 고르고 받을 범위를 정하시면 구역계에 걸친 필지, 필지 목록 엑셀(PNU 나 소재지 · 지번)의 필지, 시·군·구나 읍·면·동 안의 필지를 연속지적도에서 받아 옵니다. 구역계로 받으실 때 [주변 지적]에서 거리를 고르시면 둘레의 필지도 함께 받아 도면에 회색으로 그립니다.</p>
         </article>
         <article class="use">
           <h3>토지현황도에 색을 입힐 때</h3>
           <p>지목별 · 면적 구간별 · 소유별로 나누어 칠하고 범례까지 도면에 그려 넣습니다. 지목이 자료에 따로 없으면 지번 끝 글자에서 찾아내고, 대장에만 있는 값은 엑셀을 붙여 씁니다.</p>
+        </article>
+        <article class="use">
+          <h3>QGIS 로 도면을 넘기거나 이어서 작업할 때</h3>
+          <p>함께 만든 .gpkg 하나만 끌어다 놓으셔도 범례 색과 지번 글자가 도면과 같게 따라오므로, 색과 지번을 다시 손볼 일이 줄어듭니다.</p>
         </article>
         <article class="use">
           <h3>편입토지조서의 필지로 도면을 만들 때</h3>
@@ -237,28 +237,35 @@
           <span class="n">02</span>
           <div>
             <h3>지적 자료를 넣는 방법을 고릅니다</h3>
-            <p>[내 지적 파일]로 SHP · ZIP 을 넣거나, [브이월드에서 받기]를 고르고 받을 범위(구역계 · 필지 목록 · 행정구역)를 정한 뒤 [브이월드에서 지적 공간정보 가져오기]를 누릅니다.</p>
+            <p>[내 지적 파일 (SHP · ZIP)]을 고르고 바로 아래 [지적 파일] 칸에 파일을 넣거나, [브이월드에서 받기]를 고르고 [받을 범위]에서 구역계 · 필지 목록 (엑셀) · 행정구역 가운데 하나를 정한 뒤 [브이월드에서 지적 공간정보 가져오기]를 누릅니다.</p>
           </div>
         </li>
         <li class="step">
           <span class="n">03</span>
           <div>
             <h3>입력 파일과 지번 칸을 확인합니다</h3>
-            <p>지번으로 쓸 칸을 고르고 속성 미리보기로 값을 확인합니다. 본번과 부번처럼 여러 칸을 수식으로 이어 붙이셔도 됩니다.</p>
+            <p>[지번 필드]에서 지번으로 쓸 칸을 고르거나 본번 · 부번처럼 여러 칸을 수식으로 이어 붙이고, [입력파일 속성정보 예시]로 값을 확인합니다.</p>
           </div>
         </li>
         <li class="step">
           <span class="n">04</span>
           <div>
             <h3>어떻게 만들지 정합니다</h3>
-            <p>지적도는 만드는 방식을, 토지현황도는 구분 기준과 범례의 색 · 무늬 · 투명도를 정합니다.</p>
+            <p>[지적·지번 모양]과 [지번 생성 설정]을 확인하고, 토지현황도는 [구분 기준과 범례]에서 색 · 해치 유형 · 투명도와 범례의 차례를 정합니다.</p>
           </div>
         </li>
         <li class="step">
           <span class="n">05</span>
           <div>
-            <h3>만들기를 누릅니다</h3>
-            <p>끝나면 걸린 시간과 성공 · 실패 개수를 알려 드리고, 만든 DXF 를 그 자리에서 열어 보실 수 있습니다.</p>
+            <h3>저장할 곳과 파일 이름을 확인합니다</h3>
+            <p>앞 단계에서 정해진 저장할 곳과 파일 이름 칸을 확인하고(이름을 비워 두시면 저절로 지어 드립니다), QGIS 용 파일이 필요하시면 맨 아래 [GPKG · QGZ 도 함께 만들기]를 켭니다.</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="n">06</span>
+          <div>
+            <h3>만들기 단추를 누릅니다</h3>
+            <p>끝나면 만든 파일을 알려 드리고, 알림창의 [폴더 열기]로 만든 파일이 있는 폴더를 바로 여실 수 있습니다.</p>
           </div>
         </li>
       </ol>
@@ -269,15 +276,15 @@
     <div class="wrap">
       <div class="head">
         <h2>필요한 것</h2>
-        <p lang="en">HMS Cadastral and Land Status Map Builder converts Korean cadastral maps from SHP to DXF, placing each lot number inside its parcel, and can fetch the continuous cadastral map from VWorld by a project boundary, a lot list in Excel or an administrative district. It also draws land status maps colored by land category. It runs on Windows, and its screens are in Korean.</p>
+        <p lang="en">HMS Cadastral and Land Status Map Builder converts Korean cadastral maps from SHP to DXF, placing each lot number inside its parcel, and can fetch the continuous cadastral map from VWorld by a project boundary, a lot list in Excel or an administrative district. It also draws land status maps colored by land category and can save the same drawing as a GeoPackage with a ready-styled QGIS project. It runs on Windows, and its screens are in Korean.</p>
       </div>
       <dl class="needs">
         <dt>운영체제</dt>
         <dd>Windows 10 · Windows 11</dd>
-        <dt>캐드 프로그램</dt>
-        <dd>기본인 폴리선 방식은 캐드를 실행하지 않고 DXF 를 만들며, 그 도면은 어느 캐드에서든 열립니다. 필지 하나를 객체 하나(MPOLYGON)로 만드실 때만 AutoCAD Map 3D 가 있어야 합니다.</dd>
+        <dt>열어 볼 프로그램</dt>
+        <dd>만들 때는 따로 필요 없습니다. DXF 는 AutoCAD 2016 이상 등 캐드에서, .gpkg · .qgz 는 QGIS 에서 여시면 됩니다.</dd>
         <dt>인터넷 연결</dt>
-        <dd>브이월드에서 필지를 받을 때 필요합니다.</dd>
+        <dd>브이월드에서 필지를 받을 때와, .qgz 를 열어 바탕 지도(브이월드 백지도)를 보실 때 필요합니다.</dd>
         <dt>넣을 수 있는 파일</dt>
         <dd>내 지적 파일은 SHP · ZIP, 구역계는 SHP · ZIP · DXF, 필지 목록은 엑셀</dd>
       </dl>
@@ -292,19 +299,24 @@
       </div>
       <div class="shots">
         <figure class="shot">
-          <img src="../shots/cadastral_1.png" width="760" height="738" loading="lazy" decoding="async"
-               alt="1단계 화면. 만들 것으로 지적도와 토지현황도를 고르고, 지적 자료는 브이월드에서 받기, 받을 범위는 구역계를 고른 뒤 구역계 파일을 넣은 모습입니다.">
-          <figcaption>1단계 · 만들 것과 지적 자료를 고르는 화면입니다. 브이월드에서 받을 때는 구역계 · 필지 목록 (엑셀) · 행정구역 가운데 받을 범위를 고릅니다.</figcaption>
+          <img src="../shots/cadastral_1.png" width="760" height="760" loading="lazy" decoding="async"
+               alt="1단계 화면. 위쪽 세 칸 단계 표시 아래에서 만들 것으로 지적도와 토지현황도, 지적 자료는 브이월드에서 받기, 받을 범위는 구역계를 고르고 구역계 파일과 주변 지적 거리를 정한 모습입니다.">
+          <figcaption>1단계 · 만들 것과 지적 자료, 받을 범위를 고르는 화면으로, 구역계로 받으면 [주변 지적]에서 둘레의 필지도 함께 받을 수 있습니다.</figcaption>
         </figure>
         <figure class="shot">
-          <img src="../shots/cadastral_2.png" width="760" height="738" loading="lazy" decoding="async"
-               alt="2단계 화면. 입력 파일과 좌표계, 지번으로 쓸 칸(JIBUN)과 입력 파일 속성정보 예시 표가 보입니다.">
-          <figcaption>2단계 · 입력 파일과 지번으로 쓸 칸을 확인하는 화면입니다. 칸 여러 개를 이어 붙여 지번을 만들 수도 있습니다.</figcaption>
+          <img src="../shots/cadastral_2.png" width="760" height="760" loading="lazy" decoding="async"
+               alt="2단계 화면. 넣은 지적 파일 한 줄(내 지적 파일)과 좌표계, 지번 필드(JIBUN), 입력파일 속성정보 예시 표가 보입니다.">
+          <figcaption>2단계 · [내 지적 파일]을 넣었을 때 입력 파일과 지번으로 쓸 칸을 확인하는 화면으로, 칸 여러 개를 이어 붙여 지번을 만들 수도 있습니다.</figcaption>
         </figure>
         <figure class="shot">
-          <img src="../shots/cadastral_3.png" width="760" height="738" loading="lazy" decoding="async"
-               alt="3단계 토지현황도 설정 화면. 지목별로 나누어 만든 범례 표(범례 이름 · 색 · 해치 유형 · 투명도 · 해당 필지 수)가 보입니다.">
-          <figcaption>3단계 · 토지현황도의 구분 기준과 범례를 정하는 화면입니다. 가지고 계신 대장 엑셀을 붙여 그 속성으로 색을 입힐 수도 있습니다.</figcaption>
+          <img src="../shots/cadastral_3.png" width="760" height="760" loading="lazy" decoding="async"
+               alt="3단계 토지현황도 설정 화면. 구분 기준 · 지적선 레이어 · 범례 · 일괄 적용 네 줄과, 지목별로 나누어 만든 범례 표(범례 이름 · 색 · 해치 유형 · 투명도 · 해당 필지 수)가 보입니다.">
+          <figcaption>3단계 · 토지현황도의 구분 기준과 범례를 정하고 범례의 차례를 [▲] [▼]로 바꾸는 화면입니다.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="../shots/cadastral_4.png" width="760" height="760" loading="lazy" decoding="async"
+               alt="3단계 아래쪽 화면. 범례 표 아래 저장할 곳 · 파일 이름 상자에 저장할 곳, 지적도 · 토지현황도 파일 이름 칸, 켜 둔 QGIS 용 칸(GPKG · QGZ 도 함께 만들기)이 보입니다.">
+          <figcaption>3단계 아래쪽 · 저장할 곳과 파일 이름을 확인하고 맨 아래 [GPKG · QGZ 도 함께 만들기]를 켜 둔 화면입니다.</figcaption>
         </figure>
       </div>
     </div>
@@ -318,11 +330,11 @@
       <div class="faq">
         <div class="qa">
           <h3>연속지적도 SHP 를 CAD 지적도 DXF 로 변환할 수 있나요?</h3>
-          <p>네. 지적 SHP 나 ZIP 을 넣으시면 필지 경계와 지번이 레이어로 나뉜 DXF 가 나옵니다. 기본인 폴리선 방식은 캐드를 띄우지 않고 바로 만들어 100필지에 약 1초, 10,000필지에 약 2분이 걸립니다.</p>
+          <p>네. 지적 SHP 나 ZIP 을 넣으시면 캐드를 띄우지 않고 필지 경계와 지번이 레이어로 나뉜 DXF 를 바로 만들며, 100필지에 약 1초, 10,000필지에 약 2분이 걸립니다. DWG 가 필요하시면 캐드에서 열어 다른 이름으로 저장하시면 됩니다.</p>
         </div>
         <div class="qa">
-          <h3>필지 하나를 객체 하나로 만들 수 있나요?</h3>
-          <p>만드는 방식에서 MPOLYGON 방식을 고르시면 필지 하나가 객체 하나로 만들어집니다. 이 방식은 AutoCAD Map 3D 가 있어야 하며 100필지에 약 30초가 걸립니다. 도면은 두 방식 모두 DXF 로 나오며, DWG 가 필요하시면 AutoCAD 에서 열어 다른 이름으로 저장하시면 됩니다.</p>
+          <h3>만든 지적도를 QGIS 에서도 열 수 있나요?</h3>
+          <p>네. 3단계 [QGIS 용] 칸의 [GPKG · QGZ 도 함께 만들기]를 켜시면 도면과 같은 이름의 .gpkg 와 .qgz 가 같은 폴더에 생기며, 만들 때는 QGIS 가 없어도 됩니다. .qgz 를 QGIS 에서 여시면 범례 색 · 해치 · 지번 · 구역계가 도면과 같은 모양으로 보이고, 맨 아래에 브이월드 백지도가 바탕으로 깔립니다.</p>
         </div>
         <div class="qa">
           <h3>토지이용현황도를 만들 때도 쓸 수 있나요?</h3>
@@ -349,7 +361,7 @@
       <div class="books">
         <div class="book">
           <h3>지적도·토지현황도 만들기 사용 안내서</h3>
-          <p>주요 기능과 쓰는 순서, 범례 표를 고치는 법, 만들어진 지적도와 토지현황도의 모습을 화면과 함께 담았습니다.</p>
+          <p>주요 기능과 쓰는 순서, 범례 표를 고치는 법, 만들어진 지적도 · 토지현황도와 QGIS 에서 연 토지현황도를 화면과 함께 담았습니다.</p>
           <a class="book-dl" href="../guides/solution-cad-cadastral.pdf" data-dl="guide-cad-cadastral">PDF 내려받기</a>
         </div>
         <div class="book">

@@ -1005,14 +1005,14 @@
         </article>
         <article class="sheet">
           <div class="sheet-no">S-02</div>
-          <div class="sheet-title"><a class="sheet-name" href="solutions/cadastral-map.html"><h3>지적도·토지현황도 만들기</h3></a><span class="ver">v4.6</span></div>
+          <div class="sheet-title"><a class="sheet-name" href="solutions/cadastral-map.html"><h3>지적도·토지현황도 만들기</h3></a><span class="ver">v4.7</span></div>
           <div class="flow">
             <div class="cell"><div class="k">넣는 것</div><div class="v">지적 SHP · ZIP 또는 구역계 · 필지 목록 · 행정구역</div></div>
             <div class="arrow" aria-hidden="true">→</div>
-            <div class="cell"><div class="k">나오는 것</div><div class="v">레이어가 나뉜 지적도 · 토지현황도 DXF</div></div>
+            <div class="cell"><div class="k">나오는 것</div><div class="v">레이어가 나뉜 지적도 · 토지현황도 DXF, QGIS 용 GPKG · QGZ (선택)</div></div>
           </div>
-          <p class="why">지적 파일이나 브이월드 연속지적도로 지적도 · 토지현황도 CAD 도면을 만듭니다. 지적 파일이 없으면 구역계 · 필지 목록 엑셀 · 행정구역으로 필요한 필지를 브이월드에서 받아 사용합니다.</p>
-          <p class="need">AutoCAD (MPOLYGON 은 Map 3D) · 브이월드에서 받기는 인터넷</p>
+          <p class="why">지적 파일이나 브이월드 연속지적도로 지적도 · 토지현황도 CAD 도면을 만듭니다. 지적 파일이 없으면 구역계 · 필지 목록 엑셀 · 행정구역으로 필요한 필지를 브이월드에서 받아 사용하고, QGIS 에서 같은 모양으로 열리는 GPKG · QGZ 도 함께 만들 수 있습니다.</p>
+          <p class="need">도면을 열어 볼 CAD · QGIS 용 파일은 QGIS · 브이월드에서 받기는 인터넷</p>
           <a class="more" href="solutions/cadastral-map.html" aria-label="지적도·토지현황도 만들기 자세히 보기">자세히 보기 →</a>
         </article>
         <article class="sheet">
@@ -1163,7 +1163,7 @@
     /* 화면 절. 왼쪽 목록에서 고르면 오른쪽에 그 솔루션의 화면이 뜬다. 화면이 여럿이면
        화살표·점으로 넘기고, 그림을 누르면 크게 뜬다(거기서도 넘길 수 있다). */
     (function () {
-      var SHOTS = [{"key": "center", "name": "Solution Center", "sub": "설치 · 인증 · 업데이트", "shots": [{"src": "shots/center.png?v=b427e241", "cap": "설치 · 인증 · 업데이트 · 실행을 한곳에서. 여기서 모든 솔루션을 엽니다."}]}, {"key": "vworld", "name": "브이월드 공간정보 내려받기", "sub": "SHP 한 번에 받기", "shots": [{"src": "shots/vworld.png?v=789ac4b8", "cap": "지역과 주제도를 담고 [받기] 한 번. 시·군·구 하나가 20~30초."}]}, {"key": "geocoder", "name": "지오코딩 (PNU·주소·좌표 변환)", "sub": "주소 · PNU · 좌표 채우기", "shots": [{"src": "shots/geocoder.png?v=06efdf10", "cap": "엑셀이나 SHP 를 넣으면 주소 · PNU · 좌표를 채우고 필지 SHP 와 DXF 지적도까지."}]}, {"key": "cadastral", "name": "지적도·토지현황도 만들기", "sub": "세 단계로 차례대로", "shots": [{"src": "shots/cadastral_1.png?v=625bbb8c", "cap": "1단계 · 만들 것과 지적 자료를 고릅니다. 구역계 · 필지 목록 · 행정구역으로 받을 수도 있습니다."}, {"src": "shots/cadastral_2.png?v=d544de71", "cap": "2단계 · 입력 파일과 지번으로 쓸 칸을 확인합니다."}, {"src": "shots/cadastral_3.png?v=a0cc0e0b", "cap": "3단계 · 토지현황도는 지목별 · 소유별로 범례를 만들어 색을 입힙니다."}]}, {"key": "land", "name": "편입토지조서 만들기", "sub": "시설별 조서 엑셀", "shots": [{"src": "shots/land.png?v=cd182f80", "cap": "구역계 · 도로 · 공원 SHP 를 넣으면 시설마다 고시면적에 맞춘 편입토지조서를."}]}, {"key": "coord", "name": "AutoCAD 좌표변환", "sub": "AutoCAD 안에서", "shots": [{"src": "shots/coord.png?v=10766f50", "cap": "원본과 변환 좌표계를 고르고 [좌표변환 실행]. AutoCAD 2016 · 2018~2027 에서 씁니다."}]}, {"key": "building", "name": "건축물대장 조서 작성", "sub": "PDF → 엑셀", "shots": [{"src": "shots/building.png?v=1f4c3b09", "cap": "대장 PDF 를 끌어다 놓고 실행하면 엑셀 조서로."}]}, {"key": "dxf", "name": "CAD 도면 병합", "sub": "도곽 합치기", "shots": [{"src": "shots/dxf.png?v=11aa8bde", "cap": "도곽으로 나뉜 수치지형도를 한 장으로."}]}, {"key": "thematic", "name": "주제도 SHP 속성 코드 입력", "sub": "코드 · 코드명 채우기", "shots": [{"src": "shots/thematic.png?v=740e54d9", "cap": "연속주제도에 코드·코드명을 채워 넣습니다."}]}, {"key": "realty", "name": "부동산 공시가격 조회 · 수집", "sub": "세 가지 기능", "shots": [{"src": "shots/realty_1.png?v=0473cf8b", "cap": "지번 하나의 최근 3년 개별공시지가를 바로 봅니다."}, {"src": "shots/realty_2.png?v=1b9be108", "cap": "편입토지조서에 3년치 공시지가를 채웁니다."}, {"src": "shots/realty_3.png?v=6984f53f", "cap": "공동주택 한 단지의 세대별 가격을 전부 받습니다."}]}, {"key": "ppt", "name": "PPT 이미지 맞춰 넣기", "sub": "슬라이드마다 자동", "shots": [{"src": "shots/ppt.png?v=dd03eca2", "cap": "기준 그림 하나에 맞춰 이미지를 슬라이드마다."}]}];
+      var SHOTS = [{"key": "center", "name": "Solution Center", "sub": "설치 · 인증 · 업데이트", "shots": [{"src": "shots/center.png?v=b427e241", "cap": "설치 · 인증 · 업데이트 · 실행을 한곳에서. 여기서 모든 솔루션을 엽니다."}]}, {"key": "vworld", "name": "브이월드 공간정보 내려받기", "sub": "SHP 한 번에 받기", "shots": [{"src": "shots/vworld.png?v=789ac4b8", "cap": "지역과 주제도를 담고 [받기] 한 번. 시·군·구 하나가 20~30초."}]}, {"key": "geocoder", "name": "지오코딩 (PNU·주소·좌표 변환)", "sub": "주소 · PNU · 좌표 채우기", "shots": [{"src": "shots/geocoder.png?v=06efdf10", "cap": "엑셀이나 SHP 를 넣으면 주소 · PNU · 좌표를 채우고 필지 SHP 와 DXF 지적도까지."}]}, {"key": "cadastral", "name": "지적도·토지현황도 만들기", "sub": "세 단계로 차례대로", "shots": [{"src": "shots/cadastral_1.png?v=176af0be", "cap": "1단계 · 만들 것과 지적 자료를 고릅니다. 구역계 · 필지 목록 · 행정구역으로 받고, 구역계 둘레의 필지도 함께 받을 수 있습니다."}, {"src": "shots/cadastral_2.png?v=cc41afcc", "cap": "2단계 · 내 지적 파일을 넣었을 때, 입력 파일과 지번으로 쓸 칸을 확인합니다."}, {"src": "shots/cadastral_3.png?v=6b4bfd78", "cap": "3단계 · 토지현황도는 지목별 · 소유별로 범례를 만들어 색을 입힙니다. 범례의 차례도 ▲ ▼ 로 바꿀 수 있습니다."}, {"src": "shots/cadastral_4.png?v=5dd34574", "cap": "3단계 · [QGIS 용] 칸의 [GPKG · QGZ 도 함께 만들기] 를 켜면 QGIS 에서 바로 여는 파일도 함께 만듭니다."}]}, {"key": "land", "name": "편입토지조서 만들기", "sub": "시설별 조서 엑셀", "shots": [{"src": "shots/land.png?v=cd182f80", "cap": "구역계 · 도로 · 공원 SHP 를 넣으면 시설마다 고시면적에 맞춘 편입토지조서를."}]}, {"key": "coord", "name": "AutoCAD 좌표변환", "sub": "AutoCAD 안에서", "shots": [{"src": "shots/coord.png?v=10766f50", "cap": "원본과 변환 좌표계를 고르고 [좌표변환 실행]. AutoCAD 2016 · 2018~2027 에서 씁니다."}]}, {"key": "building", "name": "건축물대장 조서 작성", "sub": "PDF → 엑셀", "shots": [{"src": "shots/building.png?v=1f4c3b09", "cap": "대장 PDF 를 끌어다 놓고 실행하면 엑셀 조서로."}]}, {"key": "dxf", "name": "CAD 도면 병합", "sub": "도곽 합치기", "shots": [{"src": "shots/dxf.png?v=11aa8bde", "cap": "도곽으로 나뉜 수치지형도를 한 장으로."}]}, {"key": "thematic", "name": "주제도 SHP 속성 코드 입력", "sub": "코드 · 코드명 채우기", "shots": [{"src": "shots/thematic.png?v=740e54d9", "cap": "연속주제도에 코드·코드명을 채워 넣습니다."}]}, {"key": "realty", "name": "부동산 공시가격 조회 · 수집", "sub": "세 가지 기능", "shots": [{"src": "shots/realty_1.png?v=0473cf8b", "cap": "지번 하나의 최근 3년 개별공시지가를 바로 봅니다."}, {"src": "shots/realty_2.png?v=1b9be108", "cap": "편입토지조서에 3년치 공시지가를 채웁니다."}, {"src": "shots/realty_3.png?v=6984f53f", "cap": "공동주택 한 단지의 세대별 가격을 전부 받습니다."}]}, {"key": "ppt", "name": "PPT 이미지 맞춰 넣기", "sub": "슬라이드마다 자동", "shots": [{"src": "shots/ppt.png?v=dd03eca2", "cap": "기준 그림 하나에 맞춰 이미지를 슬라이드마다."}]}];
       var picker = document.getElementById("picker");
       var img = document.getElementById("stage-img"), name = document.getElementById("stage-name");
       var cap = document.getElementById("stage-cap"), dots = document.getElementById("stage-dots");
@@ -1312,8 +1312,8 @@
           <h4>업무 효율화 솔루션 안내서</h4>
           <p>아홉 솔루션을 한 권에. 무엇을 왜 만들었는지, 어떻게 쓰는지, 결과가 어떻게 나오는지까지.</p>
           <div class="book-foot">
-            <div class="pg">30쪽 · 2026-11-24</div>
-            <a class="book-dl" href="guides/hms-solutions-guide.pdf" data-dl="guide-solutions">PDF 내려받기 (4.0MB)</a>
+            <div class="pg">31쪽 · 2026-12-01</div>
+            <a class="book-dl" href="guides/hms-solutions-guide.pdf" data-dl="guide-solutions">PDF 내려받기 (4.3MB)</a>
           </div>
         </div>
         <details class="fold-card book-full" id="guides-each">
@@ -1361,6 +1361,14 @@
       </div>
 
       <div class="news" id="news-list">
+        <div class="item">
+          <time datetime="2026-12-01">2026-12-01</time>
+          <div>
+            <h4>지적도·토지현황도 만들기 4.7<span class="new">QGIS 용 파일</span></h4>
+            <p>3단계 [QGIS 용] 칸의 [GPKG · QGZ 도 함께 만들기] 를 켜시면 도면과 같은 이름의 GPKG · QGZ 를 함께 만듭니다. QGZ 를 QGIS 에서 여시면 범례 색 · 지번 · 구역계가 도면과 같은 모양으로 보이고, 맨 아래에 브이월드 백지도가 깔립니다.
+               구역계 둘레의 필지(주변 지적)도 회색으로 함께 그릴 수 있고, 만드는 방식은 폴리선(DXF) 하나로 정리했습니다(MPOLYGON 방식은 더 쓰지 않습니다).</p>
+          </div>
+        </div>
         <div class="item">
           <time datetime="2026-11-24">2026-11-24</time>
           <div>
