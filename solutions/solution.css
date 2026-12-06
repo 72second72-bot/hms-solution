@@ -26,6 +26,7 @@
   --soft: #EAF1FF;
   --soft-border: #BFD2FF;
   --soft-text: #285FC8;
+  --star-off: #BFD2FF;   /* 후기의 빈 별(칠한 별은 --blue). Solution Center 의 PrimarySoftBorderBrush 와 같은 색 */
   --success: #1F9D55;
   --warning: #D39B00;
   --shadow: 0 1px 2px rgba(23,32,51,.05), 0 8px 24px rgba(23,32,51,.06);
@@ -52,6 +53,7 @@
     --soft: #1C3155;
     --soft-border: #31558F;
     --soft-text: #9FBEFF;
+    --star-off: #31558F;
     --success: #42C878;
     --warning: #F2C14E;
     --shadow: 0 1px 2px rgba(0,0,0,.30), 0 8px 24px rgba(0,0,0,.28);
@@ -73,6 +75,7 @@
   --soft: #1C3155;
   --soft-border: #31558F;
   --soft-text: #9FBEFF;
+  --star-off: #31558F;
   --success: #42C878;
   --warning: #F2C14E;
   --shadow: 0 1px 2px rgba(0,0,0,.30), 0 8px 24px rgba(0,0,0,.28);
@@ -346,6 +349,155 @@ ul.steps .step .n { width: 10px; height: 10px; margin: 11px 0 0 11px; background
 .others .cur { background: var(--surface-alt); border-style: dashed; }
 .others .cur .o-name::after { content: " · 지금 보는 페이지"; font-size: 12.5px; font-weight: 600; color: var(--soft-text); }
 
+/* ── 사용 후기 ─────────────────────────────────────────────
+   칸과 쓰기 창은 solution.js 가 만든다(페이지에는 빈 자리 <section id="reviews" hidden> 만 있다).
+   글은 서버에서 받아 글자로만 넣는다. 별은 Solution Center 와 같은 둥근 별 그림(.rv-star)이다.
+   .ghost 는 원래 <a> 용이라 <button> 에 쓸 때 글꼴 · 손 모양을 이어 받게 한다. */
+.rv [hidden], .rv-dlg [hidden] { display: none !important; }
+.rv .ghost { font-family: inherit; cursor: pointer; }
+.rv .ghost[disabled] { opacity: .6; cursor: progress; }
+.rv-bar { margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.rv-sum { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+.rv-avg { font-size: 26px; font-weight: 700; line-height: 1.2; color: var(--ink); }
+/* 후기 별 그림(solution.js 의 star()). 테두리 · 그러데이션 없이 한 가지 색으로 채운다.
+   칠한 별은 --blue, 빈 별은 --star-off. 쓰기 창에서는 이름표의 on 이 칠한 별이다. */
+.rv-star { display: inline-block; flex: none; fill: var(--star-off); }
+.rv-star.on, .rv-rate label.on .rv-star { fill: var(--blue); }
+/* 평균 옆 별은 글자 크기를 따라가고, 별의 아랫끝이 숫자의 바닥선에 앉게 조금 내린다(그림 아래 빈 테두리만큼). */
+.rv-avg-star { width: .84em; height: .84em; margin-right: 6px; vertical-align: -.07em; }
+.rv-total { font-size: 15px; font-weight: 600; color: var(--muted); }
+.rv-list { margin: 22px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; max-width: 860px; }
+.rv-list:empty { display: none; }
+.rv-item {
+  padding: 18px 22px; background: var(--surface);
+  border: 1px solid var(--rule); border-radius: var(--r-card);
+}
+.rv-meta { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; font-size: 14px; color: var(--muted); }
+/* 줄 높이는 예전 글자 별(15px)과 같게 두어 목록 줄이 커지지 않게 한다. */
+.rv-stars { display: inline-flex; align-items: center; gap: 1px; height: 1.65em; font-size: 15px; }
+.rv-stars .rv-star { width: 1em; height: 1em; }
+.rv-name { color: var(--ink); font-weight: 600; }
+/* 쓴 사람이 넣은 줄바꿈을 살린다(서버가 빈 줄 셋 이상은 둘로 줄여 둔다). */
+.rv-body { margin: 8px 0 0; font-size: 15px; color: var(--ink-soft); white-space: pre-line; }
+.rv-reply {
+  margin-top: 12px; padding: 10px 14px; background: var(--surface-alt);
+  border-left: 3px solid var(--soft-border); border-radius: 0 var(--r-btn) var(--r-btn) 0;
+}
+.rv-reply-head { margin: 0; display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 13.5px; color: var(--muted); }
+.rv-reply-head b { color: var(--soft-text); font-weight: 700; }
+.rv-reply-body { margin: 4px 0 0; font-size: 14.5px; color: var(--ink-soft); white-space: pre-line; }
+.rv-note { margin: 18px 0 0; font-size: 15px; color: var(--ink-soft); }
+.rv-more-line { display: flex; flex-wrap: wrap; gap: 0 10px; }
+.rv-more-line > button { margin-top: 16px; }
+/* 화면에는 보이지 않고 화면 읽기 프로그램만 읽는 글 */
+.rv-sr {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* 쓰기 창. 생김새는 홈페이지 '만든 사람 소개' 창과 같다. 흐린 뒷면(::backdrop)은 페이지 색 변수를
+   물려받지 못하는 브라우저가 있어 색을 직접 적는다(밝은 · 어두운 화면 모두 같은 반투명 먹색). */
+.rv-dlg {
+  width: min(520px, calc(100% - 32px)); max-height: calc(100% - 32px); padding: 0; overflow: auto;
+  border: 1px solid var(--rule); border-radius: var(--r-card);
+  background: var(--surface); color: var(--ink); box-shadow: var(--shadow-lift);
+}
+.rv-dlg::backdrop { background: rgba(10, 14, 22, .58); }
+.rv-dlg:not([open]) { display: none; }
+/* <dialog> 를 모르는 옛 브라우저에서는 화면 가운데에 띄워 둔다. */
+.rv-dlg-plain { position: fixed; inset: 16px; z-index: 50; margin: auto; height: fit-content; }
+.rv-dlg-in { position: relative; padding: 24px 24px 22px; }
+.rv-dlg h2 { margin: 0 40px 0 0; font-size: 21px; font-weight: 700; line-height: 1.35; }
+.rv-dlg-sub { margin: 2px 40px 0 0; font-size: 14px; font-weight: 600; color: var(--soft-text); }
+.rv-x {
+  position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border-radius: 50%;
+  border: 0; background: none; color: var(--muted); font: inherit; font-size: 24px; line-height: 1; cursor: pointer;
+}
+.rv-x:hover { background: var(--surface-alt); color: var(--ink); }
+.rv-view { margin-top: 14px; }
+.rv-lead { margin: 0; font-size: 15px; color: var(--ink-soft); }
+.rv-hint { margin: 6px 0 0; font-size: 13.5px; color: var(--muted); }
+.rv-way {
+  margin-top: 14px; padding: 16px 18px; background: var(--surface-alt);
+  border: 1px solid var(--rule); border-radius: var(--r-card);
+}
+.rv-way h3 { margin: 0; font-size: 15.5px; font-weight: 700; line-height: 1.45; }
+.rv-path {
+  margin: 10px 0 0; padding: 9px 12px; border-radius: var(--r-btn);
+  background: var(--soft); border: 1px solid var(--soft-border);
+  font-size: 14px; font-weight: 600; color: var(--soft-text);
+}
+.rv-form { margin: 0; }
+.rv-label { display: block; margin: 12px 0 4px; font-size: 13.5px; font-weight: 600; color: var(--ink-soft); }
+/* 폰에서 칸을 누를 때 화면이 저절로 커지지 않게 글자를 16px 로 둔다. */
+.rv-dlg input[type="text"], .rv-dlg input[type="password"], .rv-dlg textarea {
+  display: block; width: 100%; height: var(--h-ctl); padding: 0 12px;
+  border: 1px solid var(--rule); border-radius: var(--r-btn);
+  background: var(--surface); color: var(--ink); font: inherit; font-size: 16px;
+}
+.rv-dlg textarea { height: auto; min-height: 160px; padding: 10px 12px; line-height: 1.6; resize: vertical; }
+.rv-dlg input:focus-visible, .rv-dlg textarea:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; border-color: var(--blue); }
+.rv-acts { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+.rv-primary, .rv-secondary {
+  display: inline-flex; align-items: center; justify-content: center; height: var(--h-ctl); padding: 0 20px;
+  border-radius: var(--r-btn); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; white-space: nowrap;
+  transition: background .15s ease, border-color .15s ease;
+}
+.rv-primary { border: 0; background: var(--blue); color: #fff; }
+.rv-primary:hover { background: var(--blue-hover); }
+.rv-secondary { border: 1px solid var(--rule); background: var(--surface); color: var(--soft-text); }
+.rv-secondary:hover { background: var(--soft); border-color: var(--soft-border); }
+.rv-primary[disabled], .rv-secondary[disabled] { opacity: .6; cursor: progress; }
+.rv-err, .rv-alert, .rv-msg {
+  margin: 12px 0 0; padding: 10px 12px; border-radius: var(--r-btn);
+  background: var(--surface-alt); border: 1px solid var(--rule); border-left: 3px solid var(--warning);
+  font-size: 14px; color: var(--ink); white-space: pre-line;
+}
+.rv-msg { margin-top: 0; font-size: 15px; }
+/* 별 다섯 개. 단추 자체는 감추고(키보드로는 그대로 고른다) 별 그림을 누르게 한다.
+   고른 별은 --blue, 고르지 않은 별은 같은 모양을 옅은 파랑(--star-off)으로 채운다. 고른 별 수는
+   옆 글자('3점')와 각 별의 이름(1점 … 5점)으로도 알린다. 고대비 화면에서는 아래 forced-colors 칸이
+   빈 별을 테두리만 그려 모양으로 가른다. */
+.rv-rate { margin: 16px 0 0; padding: 0; border: 0; min-width: 0; }
+.rv-rate legend { padding: 0; margin: 0 0 2px; font-size: 13.5px; font-weight: 600; color: var(--ink-soft); }
+.rv-rate-row { position: relative; display: inline-flex; gap: 2px; vertical-align: middle; }
+.rv-rate input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+.rv-rate label {
+  display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px;
+  border-radius: var(--r-btn); cursor: pointer;
+}
+.rv-rate label .rv-star { width: 32px; height: 32px; }
+.rv-rate input:focus-visible + label { outline: 2px solid var(--blue); outline-offset: 1px; }
+.rv-rate-text { margin-left: 8px; font-size: 14px; color: var(--muted); vertical-align: middle; }
+.rv-count { margin: 6px 0 0; font-size: 13.5px; color: var(--muted); }
+.rv-count[data-over="true"] { color: var(--ink); font-weight: 600; }
+/* 이름 비공개(설계 5-5-1). 확인란 옆 글 전체를 눌러도 켜지고 꺼진다. */
+.rv-nick {
+  margin-top: 14px; padding: 12px 14px; background: var(--surface-alt);
+  border: 1px solid var(--rule); border-radius: var(--r-card);
+}
+.rv-nick-row { display: flex; align-items: flex-start; gap: 10px; }
+.rv-nick input[type="checkbox"] {
+  flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--blue); cursor: pointer;
+}
+.rv-nick input[type="checkbox"]:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.rv-nick label { flex: 1 1 auto; font-size: 15px; font-weight: 600; line-height: 1.5; color: var(--ink); cursor: pointer; }
+.rv-nick .rv-hint { margin: 2px 0 0 30px; }
+.rv-guide { margin: 12px 0 0; padding: 0 0 0 18px; font-size: 13.5px; color: var(--ink-soft); }
+.rv-guide li + li { margin-top: 2px; }
+.rv-mine { margin-top: 14px; padding: 14px 16px; border: 1px solid var(--rule); border-radius: var(--r-card); }
+.rv-mine-head { margin: 0; display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 14px; color: var(--muted); }
+.rv-mine-head b { color: var(--ink); }
+.rv-mine-name { margin: 8px 0 0; font-size: 14px; color: var(--ink-soft); }
+.rv-status {
+  margin: 8px 0 0; padding: 9px 12px; border-radius: var(--r-btn);
+  background: var(--soft); border: 1px solid var(--soft-border);
+  font-size: 14px; font-weight: 600; color: var(--soft-text); white-space: pre-line;
+}
+.rv-status[data-status="Published"] { background: var(--surface-alt); border-color: var(--rule); color: var(--success); }
+.rv-status[data-status="Hidden"] { background: var(--surface-alt); border-color: var(--rule); border-left: 3px solid var(--warning); color: var(--ink); }
+.rv-dlg button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
 /* ── 꼬리 ─────────────────────────────────────────────────── */
 footer { padding: 40px 0 56px; color: var(--muted); font-size: 14.5px; border-top: 1px solid var(--rule); }
 footer .row { display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: baseline; }
@@ -427,6 +579,16 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-
   .needs dt:first-of-type { border-top: 0; }
   .others { grid-template-columns: minmax(0, 1fr); }
   .use, .book { padding: 18px 18px; }
+  .rv-item { padding: 16px 16px; }
+  .rv-dlg-in { padding: 20px 18px 18px; }
+  .rv-way { padding: 14px 14px; }
+  .rv-acts .rv-primary, .rv-acts .rv-secondary { flex: 1 1 auto; }
+}
+/* 고대비 화면(Windows 대비 테마). 색이 시스템 색 몇 가지로 줄면 칠한 별과 빈 별이 같은 색이 될 수
+   있으므로, 빈 별은 테두리만 그려 예전 ★ · ☆ 처럼 모양으로 가른다. */
+@media (forced-colors: active) {
+  .rv-star { forced-color-adjust: none; fill: Canvas; stroke: CanvasText; stroke-width: 1.5px; stroke-linejoin: round; }
+  .rv-star.on, .rv-rate label.on .rv-star { fill: CanvasText; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
