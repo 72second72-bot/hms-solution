@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/manager", "destination": "https://hms-eng-solution-manager.vercel.app/", "permanent": false },
+    { "source": "/manager/:path*", "destination": "https://hms-eng-solution-manager.vercel.app/:path*", "permanent": false }
+  ],
+  "headers": [
+    { "source": "/manager(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }
+  ]
+}
