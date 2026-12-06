@@ -1103,14 +1103,14 @@
 
         <article class="sheet">
           <div class="sheet-no">S-10</div>
-          <div class="sheet-title"><a class="sheet-name" href="solutions/land-schedule.html"><h3>편입토지조서 만들기</h3></a><span class="ver">v1.0</span></div>
+          <div class="sheet-title"><a class="sheet-name" href="solutions/land-schedule.html"><h3>편입토지조서 만들기</h3></a><span class="ver">v1.1</span></div>
           <div class="flow">
-            <div class="cell"><div class="k">넣는 것</div><div class="v">직접 그린 구역계 · 도로 · 도시계획시설 SHP · ZIP (여러 개)</div></div>
+            <div class="cell"><div class="k">넣는 것</div><div class="v">지적 SHP · ZIP 과 구역계 SHP · ZIP · DXF (여러 개)</div></div>
             <div class="arrow" aria-hidden="true">→</div>
-            <div class="cell"><div class="k">나오는 것</div><div class="v">총괄 · 시설별 시트가 든 편입토지조서 엑셀, 편입필지 SHP</div></div>
+            <div class="cell"><div class="k">나오는 것</div><div class="v">총괄 · 구역계별 시트가 든 편입토지조서 엑셀, 편입필지 SHP</div></div>
           </div>
-          <p class="why">직접 그리신 구역계 · 도로 · 도시계획시설 SHP 를 여러 개 넣으시면 시설마다 편입토지조서를 만들고, 고시면적에 맞춰 편입면적을 보정합니다.</p>
-          <p class="need">인터넷 연결 · 브이월드 연속지적도</p>
+          <p class="why">구역계 파일(SHP · DXF)을 넣으시면 구역계마다 걸친 필지로 편입토지조서 엑셀을 만듭니다. 대상지(구역계)가 여럿이어도 한 번에 만들 수 있고, 편입면적은 가지고 계신 지적 파일의 필지 경계로 재어 대상지면적에 맞춰 보정합니다.</p>
+          <p class="need">인터넷 연결 · 브이월드 필지 속성 · 연속지적도([브이월드에서 받기]를 고를 때)</p>
           <a class="more" href="solutions/land-schedule.html" aria-label="편입토지조서 만들기 자세히 보기">자세히 보기 →</a>
         </article>
       </div>
@@ -1163,7 +1163,7 @@
     /* 화면 절. 왼쪽 목록에서 고르면 오른쪽에 그 솔루션의 화면이 뜬다. 화면이 여럿이면
        화살표·점으로 넘기고, 그림을 누르면 크게 뜬다(거기서도 넘길 수 있다). */
     (function () {
-      var SHOTS = [{"key": "center", "name": "Solution Center", "sub": "설치 · 인증 · 업데이트", "shots": [{"src": "shots/center.png?v=b427e241", "cap": "설치 · 인증 · 업데이트 · 실행을 한곳에서. 여기서 모든 솔루션을 엽니다."}]}, {"key": "vworld", "name": "브이월드 공간정보 내려받기", "sub": "SHP 한 번에 받기", "shots": [{"src": "shots/vworld.png?v=789ac4b8", "cap": "지역과 주제도를 담고 [받기] 한 번. 시·군·구 하나가 20~30초."}]}, {"key": "geocoder", "name": "지오코딩 (PNU·주소·좌표 변환)", "sub": "주소 · PNU · 좌표 채우기", "shots": [{"src": "shots/geocoder.png?v=06efdf10", "cap": "엑셀이나 SHP 를 넣으면 주소 · PNU · 좌표를 채우고 필지 SHP 와 DXF 지적도까지."}]}, {"key": "cadastral", "name": "지적도·토지현황도 만들기", "sub": "세 단계로 차례대로", "shots": [{"src": "shots/cadastral_1.png?v=176af0be", "cap": "1단계 · 만들 것과 지적 자료를 고릅니다. 구역계 · 필지 목록 · 행정구역으로 받고, 구역계 둘레의 필지도 함께 받을 수 있습니다."}, {"src": "shots/cadastral_2.png?v=cc41afcc", "cap": "2단계 · 내 지적 파일을 넣었을 때, 입력 파일과 지번으로 쓸 칸을 확인합니다."}, {"src": "shots/cadastral_3.png?v=6b4bfd78", "cap": "3단계 · 토지현황도는 지목별 · 소유별로 범례를 만들어 색을 입힙니다. 범례의 차례도 ▲ ▼ 로 바꿀 수 있습니다."}, {"src": "shots/cadastral_4.png?v=5dd34574", "cap": "3단계 · [QGIS 용] 칸의 [GPKG · QGZ 도 함께 만들기] 를 켜면 QGIS 에서 바로 여는 파일도 함께 만듭니다."}]}, {"key": "land", "name": "편입토지조서 만들기", "sub": "시설별 조서 엑셀", "shots": [{"src": "shots/land.png?v=cd182f80", "cap": "구역계 · 도로 · 공원 SHP 를 넣으면 시설마다 고시면적에 맞춘 편입토지조서를."}]}, {"key": "coord", "name": "AutoCAD 좌표변환", "sub": "AutoCAD 안에서", "shots": [{"src": "shots/coord.png?v=10766f50", "cap": "원본과 변환 좌표계를 고르고 [좌표변환 실행]. AutoCAD 2016 · 2018~2027 에서 씁니다."}]}, {"key": "building", "name": "건축물대장 조서 작성", "sub": "PDF → 엑셀", "shots": [{"src": "shots/building.png?v=1f4c3b09", "cap": "대장 PDF 를 끌어다 놓고 실행하면 엑셀 조서로."}]}, {"key": "dxf", "name": "CAD 도면 병합", "sub": "도곽 합치기", "shots": [{"src": "shots/dxf.png?v=11aa8bde", "cap": "도곽으로 나뉜 수치지형도를 한 장으로."}]}, {"key": "thematic", "name": "주제도 SHP 속성 코드 입력", "sub": "코드 · 코드명 채우기", "shots": [{"src": "shots/thematic.png?v=740e54d9", "cap": "연속주제도에 코드·코드명을 채워 넣습니다."}]}, {"key": "realty", "name": "부동산 공시가격 조회 · 수집", "sub": "세 가지 기능", "shots": [{"src": "shots/realty_1.png?v=0473cf8b", "cap": "지번 하나의 최근 3년 개별공시지가를 바로 봅니다."}, {"src": "shots/realty_2.png?v=1b9be108", "cap": "편입토지조서에 3년치 공시지가를 채웁니다."}, {"src": "shots/realty_3.png?v=6984f53f", "cap": "공동주택 한 단지의 세대별 가격을 전부 받습니다."}]}, {"key": "ppt", "name": "PPT 이미지 맞춰 넣기", "sub": "슬라이드마다 자동", "shots": [{"src": "shots/ppt.png?v=dd03eca2", "cap": "기준 그림 하나에 맞춰 이미지를 슬라이드마다."}]}];
+      var SHOTS = [{"key": "center", "name": "Solution Center", "sub": "설치 · 인증 · 업데이트", "shots": [{"src": "shots/center.png?v=b427e241", "cap": "설치 · 인증 · 업데이트 · 실행을 한곳에서. 여기서 모든 솔루션을 엽니다."}]}, {"key": "vworld", "name": "브이월드 공간정보 내려받기", "sub": "SHP 한 번에 받기", "shots": [{"src": "shots/vworld.png?v=789ac4b8", "cap": "지역과 주제도를 담고 [받기] 한 번. 시·군·구 하나가 20~30초."}]}, {"key": "geocoder", "name": "지오코딩 (PNU·주소·좌표 변환)", "sub": "주소 · PNU · 좌표 채우기", "shots": [{"src": "shots/geocoder.png?v=06efdf10", "cap": "엑셀이나 SHP 를 넣으면 주소 · PNU · 좌표를 채우고 필지 SHP 와 DXF 지적도까지."}]}, {"key": "cadastral", "name": "지적도·토지현황도 만들기", "sub": "세 단계로 차례대로", "shots": [{"src": "shots/cadastral_1.png?v=176af0be", "cap": "1단계 · 만들 것과 지적 자료를 고릅니다. 구역계 · 필지 목록 · 행정구역으로 받고, 구역계 둘레의 필지도 함께 받을 수 있습니다."}, {"src": "shots/cadastral_2.png?v=cc41afcc", "cap": "2단계 · 내 지적 파일을 넣었을 때, 입력 파일과 지번으로 쓸 칸을 확인합니다."}, {"src": "shots/cadastral_3.png?v=6b4bfd78", "cap": "3단계 · 토지현황도는 지목별 · 소유별로 범례를 만들어 색을 입힙니다. 범례의 차례도 ▲ ▼ 로 바꿀 수 있습니다."}, {"src": "shots/cadastral_4.png?v=5dd34574", "cap": "3단계 · [QGIS 용] 칸의 [GPKG · QGZ 도 함께 만들기] 를 켜면 QGIS 에서 바로 여는 파일도 함께 만듭니다."}]}, {"key": "land", "name": "편입토지조서 만들기", "sub": "구역계별 조서 엑셀", "shots": [{"src": "shots/land.png?v=fde344ad", "cap": "내 지적 파일과 구역계 파일을 넣으면 구역계마다 대상지면적에 맞춘 편입토지조서를 한 권으로 만듭니다."}, {"src": "shots/land_2.png?v=29c60055", "cap": "맨 아래 [세부 설정]을 펴면 결과 좌표계 · 면적 보정 방법 · 함께 만들 파일을 고를 수 있습니다. 처음 값 그대로 두셔도 됩니다."}]}, {"key": "coord", "name": "AutoCAD 좌표변환", "sub": "AutoCAD 안에서", "shots": [{"src": "shots/coord.png?v=10766f50", "cap": "원본과 변환 좌표계를 고르고 [좌표변환 실행]. AutoCAD 2016 · 2018~2027 에서 씁니다."}]}, {"key": "building", "name": "건축물대장 조서 작성", "sub": "PDF → 엑셀", "shots": [{"src": "shots/building.png?v=1f4c3b09", "cap": "대장 PDF 를 끌어다 놓고 실행하면 엑셀 조서로."}]}, {"key": "dxf", "name": "CAD 도면 병합", "sub": "도곽 합치기", "shots": [{"src": "shots/dxf.png?v=11aa8bde", "cap": "도곽으로 나뉜 수치지형도를 한 장으로."}]}, {"key": "thematic", "name": "주제도 SHP 속성 코드 입력", "sub": "코드 · 코드명 채우기", "shots": [{"src": "shots/thematic.png?v=740e54d9", "cap": "연속주제도에 코드·코드명을 채워 넣습니다."}]}, {"key": "realty", "name": "부동산 공시가격 조회 · 수집", "sub": "세 가지 기능", "shots": [{"src": "shots/realty_1.png?v=0473cf8b", "cap": "지번 하나의 최근 3년 개별공시지가를 바로 봅니다."}, {"src": "shots/realty_2.png?v=1b9be108", "cap": "편입토지조서에 3년치 공시지가를 채웁니다."}, {"src": "shots/realty_3.png?v=6984f53f", "cap": "공동주택 한 단지의 세대별 가격을 전부 받습니다."}]}, {"key": "ppt", "name": "PPT 이미지 맞춰 넣기", "sub": "슬라이드마다 자동", "shots": [{"src": "shots/ppt.png?v=dd03eca2", "cap": "기준 그림 하나에 맞춰 이미지를 슬라이드마다."}]}];
       var picker = document.getElementById("picker");
       var img = document.getElementById("stage-img"), name = document.getElementById("stage-name");
       var cap = document.getElementById("stage-cap"), dots = document.getElementById("stage-dots");
@@ -1304,20 +1304,20 @@
           <h4>Solution Center 사용 안내서</h4>
           <p>설치부터 인증, 카드 읽는 법, 새 버전 받기까지. 회원가입 절차도 화면과 함께 담았습니다.</p>
           <div class="book-foot">
-            <div class="pg">11쪽 · 2026-11-11</div>
+            <div class="pg">11쪽 · 2026-12-06</div>
             <a class="book-dl" href="guides/hms-center-guide.pdf" data-dl="guide-center">PDF 내려받기 (1.2MB)</a>
           </div>
         </div>
         <div class="book">
           <h4>업무 효율화 솔루션 안내서</h4>
-          <p>아홉 솔루션을 한 권에. 무엇을 왜 만들었는지, 어떻게 쓰는지, 결과가 어떻게 나오는지까지.</p>
+          <p>열 솔루션을 한 권에. 무엇을 왜 만들었는지, 어떻게 쓰는지, 결과가 어떻게 나오는지까지.</p>
           <div class="book-foot">
-            <div class="pg">31쪽 · 2026-12-01</div>
-            <a class="book-dl" href="guides/hms-solutions-guide.pdf" data-dl="guide-solutions">PDF 내려받기 (4.3MB)</a>
+            <div class="pg">36쪽 · 2026-12-06</div>
+            <a class="book-dl" href="guides/hms-solutions-guide.pdf" data-dl="guide-solutions">PDF 내려받기 (5.0MB)</a>
           </div>
         </div>
         <details class="fold-card book-full" id="guides-each">
-          <summary><h4 class="fold-title">솔루션별 안내서</h4><span class="count">7권</span><span class="fold-hint" aria-hidden="true"><span class="h-closed">펼쳐 보기</span><span class="h-open">접기</span><svg class="chev" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+          <summary><h4 class="fold-title">솔루션별 안내서</h4><span class="count">8권</span><span class="fold-hint" aria-hidden="true"><span class="h-closed">펼쳐 보기</span><span class="h-open">접기</span><svg class="chev" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
           <div class="fold-body">
             <p>솔루션마다 따로 한 권씩. 그 솔루션만 쓰시는 분께는 이쪽이 짧고 편합니다.</p>
             <ul class="book-list">
@@ -1328,6 +1328,7 @@
               <li><a href="guides/solution-realty-price.pdf" data-dl="guide-realty">부동산 공시가격 조회 · 수집</a></li>
               <li><a href="guides/solution-thematic-shp.pdf" data-dl="guide-thematic">주제도 SHP 속성 코드 입력</a></li>
               <li><a href="guides/solution-ppt-image.pdf" data-dl="guide-ppt">PPT 이미지 맞춰 넣기</a></li>
+              <li><a href="guides/solution-land-schedule.pdf" data-dl="guide-land-schedule">편입토지조서 만들기</a></li>
             </ul>
           </div>
         </details>
@@ -1361,6 +1362,14 @@
       </div>
 
       <div class="news" id="news-list">
+        <div class="item">
+          <time datetime="2026-12-06">2026-12-06</time>
+          <div>
+            <h4>편입토지조서 만들기 1.1<span class="new">내 지적 파일 경계로 면적 산정</span></h4>
+            <p>[내 지적 파일]로 지적 파일을 넣으시면 그 파일의 필지 경계로 구적면적 · 편입면적 · 완전편입을 재고, 브이월드에서는 지목 · 소유 · 대장면적 · 공시지가 같은 속성을 받습니다. 구역계로 DXF 도 넣으실 수 있습니다.
+               화면은 1. 지적 자료 → 2. 구역계 → 3. 저장 차례로 바꾸고 잘 바꾸지 않는 값은 맨 아래 [세부 설정]에 접어 두었으며, 구역계마다 맞출 면적은 [대상지면적(㎡)] 칸에서 정합니다. 화면과 엑셀에서 '시설' 은 '구역계', '고시면적' 은 '대상지면적' 으로 바꿔 불러 1.0 으로 만든 엑셀과 시트 · 열 이름이 다릅니다.</p>
+          </div>
+        </div>
         <div class="item">
           <time datetime="2026-12-01">2026-12-01</time>
           <div>

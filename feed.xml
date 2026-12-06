@@ -5,8 +5,15 @@
     <link>https://hms-eng-solution.vercel.app/</link>
     <description>캐드 · 지적 · 토지 실무의 되풀이 작업을 자동화하는 무료 프로그램 HMS 솔루션의 실무 노하우 글과 새 소식입니다.</description>
     <language>ko</language>
-    <lastBuildDate>Tue, 01 Dec 2026 00:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 00:00:00 +0900</lastBuildDate>
     <atom:link href="https://hms-eng-solution.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>편입토지조서 만들기 1.1 — 내 지적 파일 경계로 면적 산정</title>
+      <link>https://hms-eng-solution.vercel.app/solutions/land-schedule.html</link>
+      <guid isPermaLink="false">tag:hms-eng-solution.vercel.app,2026-12-06:news/1</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0900</pubDate>
+      <description>[내 지적 파일]로 지적 파일을 넣으시면 그 파일의 필지 경계로 구적면적 · 편입면적 · 완전편입을 재고, 브이월드에서는 지목 · 소유 · 대장면적 · 공시지가 같은 속성을 받습니다. 구역계로 DXF 도 넣으실 수 있습니다. 화면은 1. 지적 자료 → 2. 구역계 → 3. 저장 차례로 바꾸고 잘 바꾸지 않는 값은 맨 아래 [세부 설정]에 접어 두었으며, 구역계마다 맞출 면적은 [대상지면적(㎡)] 칸에서 정합니다. 화면과 엑셀에서 '시설' 은 '구역계', '고시면적' 은 '대상지면적' 으로 바꿔 불러 1.0 으로 만든 엑셀과 시트 · 열 이름이 다릅니다.</description>
+    </item>
     <item>
       <title>지적도·토지현황도 만들기 4.7 — QGIS 용 파일</title>
       <link>https://hms-eng-solution.vercel.app/solutions/cadastral-map.html</link>
