@@ -8,6 +8,13 @@
     <lastBuildDate>Sun, 06 Dec 2026 00:00:00 +0900</lastBuildDate>
     <atom:link href="https://hms-eng-solution.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>편입토지조서 만들기 1.2 — 완료 창 면적 확인 · 조서 표 정리</title>
+      <link>https://hms-eng-solution.vercel.app/solutions/land-schedule.html</link>
+      <guid isPermaLink="false">tag:hms-eng-solution.vercel.app,2026-12-06:news/2</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0900</pubDate>
+      <description>조서를 만든 뒤 뜨는 완료 창에 대상지면적 · 조서 편입면적(보정) 합계 · 차이 · 차이 사유를 함께 적습니다. 구역계 파일의 좌표계는 [2. 구역계] 표의 [좌표계] 칸에서 고르고, 표 위 [일괄 적용]으로 한꺼번에 바꾸실 수 있습니다. 조서 표 맨 앞 [구분] 열에 필지가 든 구역계를 적고, 합계 줄은 맨 위로 올렸습니다. 필드설명 엑셀은 따로 만들지 않고 조서 맨 끝 [4. SHP 필드 설명] 시트에 적습니다.</description>
+    </item>
+    <item>
       <title>편입토지조서 만들기 1.1 — 내 지적 파일 경계로 면적 산정</title>
       <link>https://hms-eng-solution.vercel.app/solutions/land-schedule.html</link>
       <guid isPermaLink="false">tag:hms-eng-solution.vercel.app,2026-12-06:news/1</guid>
