@@ -8,6 +8,13 @@
     <lastBuildDate>Sun, 06 Dec 2026 00:00:00 +0900</lastBuildDate>
     <atom:link href="https://hms-eng-solution.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>지오코딩 (PNU·주소·좌표 변환) 1.10 — 두 단계 화면 · 완료 창 정리</title>
+      <link>https://hms-eng-solution.vercel.app/solutions/geocoder.html</link>
+      <guid isPermaLink="false">tag:hms-eng-solution.vercel.app,2026-12-06:news/3</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0900</pubDate>
+      <description>화면을 1단계(입력 파일과 읽을 열)와 2단계(만들 것과 저장할 곳)로 나눴습니다. 1단계에서 주소 · PNU · 좌표 열 가운데 하나라도 잡히면 [다음 단계로 ▶]가 진한 파랑으로 바뀌고, 2단계에서 만들 것을 선택 단추로 켜고 끈 뒤 [변환]을 누릅니다. 도로명주소 채우기 · SHP 속성 인코딩 · 내 인증키는 맨 아래 [세부 설정]에 접어 두었습니다. 변환을 마친 뒤 뜨는 완료 창에는 만든 파일 · 걸린 시간 · 판정을 두 열로 모으고, 만들지 못한 결과와 확인 사항을 항목별로 나눠 적습니다. 필지 SHP · CAD 지적도가 참고용이라는 안내는 창 맨 위 띠에서 2단계 [만들 것] 상자 안으로 옮겼습니다.</description>
+    </item>
+    <item>
       <title>편입토지조서 만들기 1.2 — 완료 창 면적 확인 · 조서 표 정리</title>
       <link>https://hms-eng-solution.vercel.app/solutions/land-schedule.html</link>
       <guid isPermaLink="false">tag:hms-eng-solution.vercel.app,2026-12-06:news/2</guid>
