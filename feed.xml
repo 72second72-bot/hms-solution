@@ -5,8 +5,15 @@
     <link>https://hms-eng-solution.vercel.app/</link>
     <description>캐드 · 지적 · 토지 실무의 되풀이 작업을 자동화하는 무료 프로그램 HMS 솔루션의 실무 노하우 글과 새 소식입니다.</description>
     <language>ko</language>
-    <lastBuildDate>Mon, 07 Dec 2026 00:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 00:00:00 +0900</lastBuildDate>
     <atom:link href="https://hms-eng-solution.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>도시·군관리계획도 만들기 1.1 · 수치지형도·정사영상 받기 1.1 — 도장 정리 · 내 파일과 브이월드 섞어 쓰기</title>
+      <link>https://hms-eng-solution.vercel.app/solutions/urban-plan-map.html</link>
+      <guid isPermaLink="false">tag:hms-eng-solution.vercel.app,2026-12-08:news/1</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0900</pubDate>
+      <description>도시·군관리계획도 만들기의 도장을 줄이고 정리했습니다. 도로는 길 하나에 도장 하나를 찍고(2km 가 넘는 길만 2km 마다 하나 더), 용도지역은 종이 180mm, 지구 · 구역은 360mm 간격으로 찍습니다. QGIS 파일의 도장은 화면을 따라다니는 라벨로 바꿔 같은 도장이 하나만 보이고, 연속주제도 레이어는 갈래별로 묶어 목록 순서대로 그립니다. [내 파일 올리기] 로 가지고 계신 자료만 올리시면 나머지는 브이월드에서 받으며, 연속주제도는 늘 받습니다. 두 솔루션 모두 윈도우 글자 설정(지역 설정의 'Unicode UTF-8 사용(베타)' 등)에 따라 AutoCAD 가 도면을 저장하지 못하던 PC 에서도 이제 끝까지 만들어집니다. 저장하지 못하면 AutoCAD 가 밝힌 까닭을 진행 기록에 함께 남깁니다.</description>
+    </item>
     <item>
       <title>새 솔루션 두 가지 · 여덟 솔루션 새 판 — 결과 이름 HMS_ · 같은 날 _2</title>
       <link>https://hms-eng-solution.vercel.app/#news</link>
