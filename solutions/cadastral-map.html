@@ -42,7 +42,7 @@
       "applicationCategory": "DesignApplication",
       "operatingSystem": "Windows 10, Windows 11",
       "inLanguage": "ko",
-      "screenshot": "https://hms-eng-solution.vercel.app/shots/cadastral_1.png",
+      "screenshot": ["https://hms-eng-solution.vercel.app/shots/cadastral_1.png", "https://hms-eng-solution.vercel.app/shots/cadastral_2.png", "https://hms-eng-solution.vercel.app/shots/cadastral_3.png", "https://hms-eng-solution.vercel.app/shots/cadastral_4.png"],
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
       "publisher": {
         "@type": "Organization",
@@ -63,7 +63,7 @@
       "@type": "FAQPage",
       "mainEntity": [
         { "@type": "Question", "name": "연속지적도 SHP 를 CAD 지적도 DXF 로 변환할 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "네. 지적 SHP 나 ZIP 을 넣으시면 캐드를 띄우지 않고 필지 경계와 지번이 레이어로 나뉜 DXF 를 바로 만들며, 100필지에 약 1초, 10,000필지에 약 2분이 걸립니다. DWG 가 필요하시면 캐드에서 열어 다른 이름으로 저장하시면 됩니다." } },
-        { "@type": "Question", "name": "만든 지적도를 QGIS 에서도 열 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "네. 3단계 [QGIS 용] 칸의 [GPKG · QGZ 도 함께 만들기]를 켜시면 도면과 같은 이름의 .gpkg 와 .qgz 가 같은 폴더에 생기며, 만들 때는 QGIS 가 없어도 됩니다. .qgz 를 QGIS 에서 여시면 범례 색 · 해치 · 지번 · 구역계가 도면과 같은 모양으로 보이고, 맨 아래에 브이월드 백지도가 바탕으로 깔립니다." } },
+        { "@type": "Question", "name": "만든 지적도를 QGIS 에서도 열 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "네. 3단계 [QGIS 용] 칸의 [GPKG · QGZ 도 함께 만들기]를 켜시면 도면과 같은 이름의 .gpkg 와 .qgz 가 도면과 함께 결과 폴더에 생기며, 만들 때는 QGIS 가 없어도 됩니다. .qgz 를 QGIS 에서 여시면 범례 색 · 해치 · 지번 · 구역계가 도면과 같은 모양으로 보이고, 맨 아래에 브이월드 백지도가 바탕으로 깔립니다." } },
         { "@type": "Question", "name": "토지이용현황도를 만들 때도 쓸 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "네. 토지현황도의 구분 기준을 지목별로 고르시면 갈래마다 색을 달리 칠하고 범례까지 그린 도면이 나옵니다. 이용상황처럼 도형에 없는 값은 그 값이 든 엑셀이나 SHP 를 붙여 나누는 기준으로 쓰실 수 있습니다." } },
         { "@type": "Question", "name": "읍면동 하나 전체의 지적도도 만들 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "네. 받을 범위에서 행정구역을 고르시고 시·도와 시·군·구, 필요한 읍·면·동을 고르시면 그 안의 연속지적도를 받아 도면을 만듭니다. 받기 전에 넓이와 필지 수, 걸리는 시간을 어림해 알려 드리고 확인을 받습니다." } },
         { "@type": "Question", "name": "브이월드에서 받은 필지로 만든 지적도는 얼마나 정확한가요?", "acceptedAnswer": { "@type": "Answer", "text": "연속지적도는 도해 자료라 측량으로 정한 실제 경계와 다를 수 있고, 면적도 참고값입니다. 지방자치단체나 한국국토정보공사(LX)에서 받으신 지적 파일이 있으시면 그것을 넣으시는 편이 가장 정확합니다." } }
@@ -182,7 +182,7 @@
         <div>
           <div class="k">나오는 것</div>
           <div class="v">레이어가 나뉜 지적도 · 토지현황도 DXF, QGIS 용 GPKG · QGZ (선택)</div>
-          <p class="n">지적선과 지번은 ##지적 · ##지번 레이어로 나뉘어 캐드 도면층 목록 맨 위에 놓입니다.</p>
+          <p class="n">만든 도면과 QGIS 용 파일은 'HMS_지적도_이름_날짜' 결과 폴더 하나에 모이고, 지적선과 지번은 ##지적 · ##지번 레이어로 나뉩니다.</p>
         </div>
       </div>
     </section>
@@ -258,14 +258,14 @@
           <span class="n">05</span>
           <div>
             <h3>저장할 곳과 파일 이름을 확인합니다</h3>
-            <p>앞 단계에서 정해진 저장할 곳과 파일 이름 칸을 확인하고(이름을 비워 두시면 저절로 지어 드립니다), QGIS 용 파일이 필요하시면 맨 아래 [GPKG · QGZ 도 함께 만들기]를 켭니다.</p>
+            <p>[저장할 곳 · 파일 이름] 상자에서 저장할 곳과 파일 이름(비워 두시면 저절로 지어 드립니다), 그 아래 흐린 줄에 미리 보이는 결과 폴더 이름('HMS_지적도_이름_날짜')을 확인하고, QGIS 용 파일이 필요하시면 맨 아래 [GPKG · QGZ 도 함께 만들기]를 켭니다.</p>
           </div>
         </li>
         <li class="step">
           <span class="n">06</span>
           <div>
             <h3>만들기 단추를 누릅니다</h3>
-            <p>끝나면 만든 파일을 알려 드리고, 알림창의 [폴더 열기]로 만든 파일이 있는 폴더를 바로 여실 수 있습니다.</p>
+            <p>끝나면 완료 창에 만든 파일과 결과 폴더를 알려 드리고 [폴더 열기]로 그 폴더를 바로 여실 수 있으며, 같은 날 다시 만들면 앞의 결과는 그대로 두고 이름 끝에 _2 · _3 을 붙인 새 결과 폴더에 담습니다.</p>
           </div>
         </li>
       </ol>
@@ -305,7 +305,7 @@
         </figure>
         <figure class="shot">
           <img src="../shots/cadastral_2.png" width="760" height="760" loading="lazy" decoding="async"
-               alt="2단계 화면. 넣은 지적 파일 한 줄(내 지적 파일)과 좌표계, 지번 필드(JIBUN), 입력파일 속성정보 예시 표가 보입니다.">
+               alt="2단계 화면. 넣은 지적 파일 한 줄(내 지적 파일)과 좌표계, 지번 필드(JIBUN), 입력파일 속성정보 예시 표가 보이고 오른쪽 아래 [다음 단계로]가 진한 파랑입니다.">
           <figcaption>2단계 · [내 지적 파일]을 넣었을 때 입력 파일과 지번으로 쓸 칸을 확인하는 화면으로, 칸 여러 개를 이어 붙여 지번을 만들 수도 있습니다.</figcaption>
         </figure>
         <figure class="shot">
@@ -315,8 +315,8 @@
         </figure>
         <figure class="shot">
           <img src="../shots/cadastral_4.png" width="760" height="760" loading="lazy" decoding="async"
-               alt="3단계 아래쪽 화면. 범례 표 아래 저장할 곳 · 파일 이름 상자에 저장할 곳, 지적도 · 토지현황도 파일 이름 칸, 켜 둔 QGIS 용 칸(GPKG · QGZ 도 함께 만들기)이 보입니다.">
-          <figcaption>3단계 아래쪽 · 저장할 곳과 파일 이름을 확인하고 맨 아래 [GPKG · QGZ 도 함께 만들기]를 켜 둔 화면입니다.</figcaption>
+               alt="3단계 아래쪽 화면. 저장할 곳 · 파일 이름 상자에 저장할 곳, 지적도 · 토지현황도 파일 이름 칸, 새로 만들 결과 폴더 이름을 알리는 흐린 줄, 켜 둔 QGIS 용 칸이 보입니다.">
+          <figcaption>3단계 아래쪽 · 파일 이름 칸 아래에 결과를 담을 'HMS_지적도_이름_날짜' 폴더 이름이 미리 보이고, 맨 아래 [GPKG · QGZ 도 함께 만들기]를 켜 둔 화면입니다.</figcaption>
         </figure>
       </div>
     </div>
@@ -334,7 +334,7 @@
         </div>
         <div class="qa">
           <h3>만든 지적도를 QGIS 에서도 열 수 있나요?</h3>
-          <p>네. 3단계 [QGIS 용] 칸의 [GPKG · QGZ 도 함께 만들기]를 켜시면 도면과 같은 이름의 .gpkg 와 .qgz 가 같은 폴더에 생기며, 만들 때는 QGIS 가 없어도 됩니다. .qgz 를 QGIS 에서 여시면 범례 색 · 해치 · 지번 · 구역계가 도면과 같은 모양으로 보이고, 맨 아래에 브이월드 백지도가 바탕으로 깔립니다.</p>
+          <p>네. 3단계 [QGIS 용] 칸의 [GPKG · QGZ 도 함께 만들기]를 켜시면 도면과 같은 이름의 .gpkg 와 .qgz 가 도면과 함께 결과 폴더에 생기며, 만들 때는 QGIS 가 없어도 됩니다. .qgz 를 QGIS 에서 여시면 범례 색 · 해치 · 지번 · 구역계가 도면과 같은 모양으로 보이고, 맨 아래에 브이월드 백지도가 바탕으로 깔립니다.</p>
         </div>
         <div class="qa">
           <h3>토지이용현황도를 만들 때도 쓸 수 있나요?</h3>
@@ -363,7 +363,7 @@
       <div class="books">
         <div class="book">
           <h3>지적도·토지현황도 만들기 사용 안내서</h3>
-          <p>주요 기능과 쓰는 순서, 범례 표를 고치는 법, 만들어진 지적도 · 토지현황도와 QGIS 에서 연 토지현황도를 화면과 함께 담았습니다.</p>
+          <p>주요 기능과 쓰는 순서, 범례 표를 고치는 법, 만들어진 지적도 · 토지현황도와 QGIS 에서 연 토지현황도, 다 만들었을 때 알려 드리는 결과 폴더와 파일 이름을 화면과 함께 담았습니다.</p>
           <a class="book-dl" href="../guides/solution-cad-cadastral.pdf" data-dl="guide-cad-cadastral">PDF 내려받기</a>
         </div>
         <div class="book">
@@ -433,11 +433,13 @@
         <li><a href="dxf-merge.html"><span class="o-no">S-03</span><span class="o-name">CAD 도면 병합</span><span class="o-flow">도곽별 DXF · DWG → 하나로 합쳐진 DXF</span></a></li>
         <li><a href="building-register.html"><span class="o-no">S-04</span><span class="o-name">건축물대장 조서 작성</span><span class="o-flow">건축물대장 PDF → 시트가 나뉜 엑셀 한 장</span></a></li>
         <li><a href="realty-price.html"><span class="o-no">S-05</span><span class="o-name">부동산 공시가격 조회 · 수집</span><span class="o-flow">소재지 · 지번 또는 엑셀 → 연도별 공시가격이 붙은 엑셀</span></a></li>
-        <li><a href="thematic-attribute.html"><span class="o-no">S-06</span><span class="o-name">주제도 SHP 속성 코드 입력</span><span class="o-flow">연속주제도 DBF · SHP → 코드가 채워진 SHP 세트</span></a></li>
+        <li><a href="thematic-attribute.html"><span class="o-no">S-06</span><span class="o-name">주제도 SHP 속성 코드 입력</span><span class="o-flow">연속주제도 SHP · DBF · ZIP → 코드가 채워진 SHP 세트</span></a></li>
         <li><a href="ppt-image.html"><span class="o-no">S-07</span><span class="o-name">PPT 이미지 맞춰 넣기</span><span class="o-flow">이미지 파일 → 열어 둔 파워포인트에 같은 자리 · 같은 크기로</span></a></li>
         <li><a href="vworld-download.html"><span class="o-no">S-08</span><span class="o-name">브이월드 공간정보 내려받기</span><span class="o-flow">행정구역 또는 구역계 → 코드까지 채워진 SHP</span></a></li>
         <li><a href="geocoder.html"><span class="o-no">S-09</span><span class="o-name">지오코딩 (PNU·주소·좌표 변환)</span><span class="o-flow">주소 · PNU · 좌표가 든 엑셀 → 채워진 엑셀과 필지 SHP · DXF</span></a></li>
         <li><a href="land-schedule.html"><span class="o-no">S-10</span><span class="o-name">편입토지조서 만들기</span><span class="o-flow">구역계 SHP · DXF 와 지적 파일 → 구역계별 편입토지조서 엑셀</span></a></li>
+        <li><a href="topo-ortho-download.html"><span class="o-no">S-11</span><span class="o-name">수치지형도·정사영상 받기</span><span class="o-flow">범위 → 받을 도엽 목록과 CAD · QGIS 에서 바로 쓰는 수치지형도</span></a></li>
+        <li><a href="urban-plan-map.html"><span class="o-no">S-12</span><span class="o-name">도시·군관리계획도 만들기</span><span class="o-flow">구역계 또는 행정구역 → 관리계획도 DWG 와 QGIS 파일</span></a></li>
       </ul>
     </div>
   </section>

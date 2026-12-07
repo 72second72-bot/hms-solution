@@ -42,7 +42,7 @@
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Windows 10, Windows 11",
       "inLanguage": "ko",
-      "screenshot": "https://hms-eng-solution.vercel.app/shots/vworld.png",
+      "screenshot": ["https://hms-eng-solution.vercel.app/shots/vworld.png", "https://hms-eng-solution.vercel.app/shots/vworld_2.png", "https://hms-eng-solution.vercel.app/shots/vworld_3.png"],
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
       "publisher": {
         "@type": "Organization",
@@ -62,9 +62,9 @@
     {
       "@type": "FAQPage",
       "mainEntity": [
-        { "@type": "Question", "name": "브이월드 연속주제도를 한 종류씩 신청하지 않고 일괄 다운로드할 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "네. 받으실 주제도를 목록에서 여러 개 골라 [받기]를 한 번 누르시면, 고르신 것을 한 폴더에 모아 저장합니다." } },
-        { "@type": "Question", "name": "받은 용도지역 SHP 에 코드명도 들어 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "표준분류코드가 있는 자료에는 코드와 코드명이 채워져 있어, 코드를 따로 입력하지 않으셔도 됩니다. 칸 이름과 뜻은 함께 저장되는 설명 엑셀에서 보실 수 있습니다." } },
-        { "@type": "Question", "name": "좌표계는 무엇으로 받을 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "EPSG:5186(GRS80 중부원점)과 EPSG:5174(베셀 중부원점) 가운데 고르시거나 둘 다 받으실 수 있습니다. EPSG:5174 는 국토정보플랫폼 배포본과 같은 방식으로 옮겨 담으므로, 그 파일과 위치가 맞습니다." } },
+        { "@type": "Question", "name": "브이월드 연속주제도를 한 종류씩 신청하지 않고 일괄 다운로드할 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "네. 2단계에서 받으실 주제도를 여러 개 고르고 3단계에서 [받기]를 한 번 누르시면, 고르신 것을 '지역 이름_받은 날' 폴더 하나에 모아 저장합니다." } },
+        { "@type": "Question", "name": "받은 용도지역 SHP 에 코드명도 들어 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "표준분류코드가 있는 자료에는 맨 뒤에 '코드' · '코드명' 칸이 채워져 있어, 코드를 따로 입력하지 않으셔도 됩니다. 칸 이름과 뜻은 함께 저장되는 필드설명 엑셀에서 보실 수 있습니다." } },
+        { "@type": "Question", "name": "좌표계는 무엇으로 받을 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "3단계 [받을 좌표계]에서 EPSG:5174(중부원점 1985 수정 · 베셀)와 EPSG:5186(중부원점 2010 · GRS80) 가운데 고르시거나 둘 다 받으실 수 있으며, 처음 값은 EPSG:5174 입니다. EPSG:5174 는 국토정보플랫폼 배포본과 같은 방식으로 옮겨 담으므로, 그 파일과 위치가 맞습니다." } },
         { "@type": "Question", "name": "받는 데 시간이 얼마나 걸리나요?", "acceptedAnswer": { "@type": "Answer", "text": "시·군 하나에 20~30초쯤입니다. 연속지적도 · 토지특성정보처럼 필지마다 한 줄인 자료는 15분 넘게 걸리기도 하며, 도중에 끊기면 [이어서 받기]로 남은 것만 받으실 수 있습니다." } },
         { "@type": "Question", "name": "받은 자료를 경계 확정에 써도 되나요?", "acceptedAnswer": { "@type": "Answer", "text": "받으시는 자료는 측량으로 정한 실제 경계와 다를 수 있습니다. 계획 검토나 위치 확인 같은 참고용으로 활용하시고, 경계와 면적을 확정하는 일에는 사용하지 않으시기를 권장드립니다." } }
       ]
@@ -182,7 +182,7 @@
         <div>
           <div class="k">나오는 것</div>
           <div class="v">코드까지 채워진 SHP</div>
-          <p class="n">좌표계(.prj) · 글자 방식(.cpg) 파일과, 칸마다 뜻을 적은 설명 엑셀이 함께 저장됩니다.</p>
+          <p class="n">'지역 이름_받은 날' 폴더에 좌표계(.prj) · 글자 방식(.cpg) 파일과 칸마다 뜻을 적은 필드설명 엑셀이 함께 모입니다.</p>
         </div>
       </div>
     </section>
@@ -198,11 +198,11 @@
       <div class="uses">
         <article class="use">
           <h3>용도지역 SHP 를 한꺼번에 받을 때</h3>
-          <p>용도지역 · 용도지구 · 도시계획시설을 한 화면에서 골라 함께 받습니다. [자주 쓰는 것] 단추를 누르시면 실무에서 늘 함께 보는 20종이 한 번에 골라집니다.</p>
+          <p>용도지역 · 용도지구 · 도시계획시설을 한 화면에서 골라 함께 받습니다. 처음에는 실무에서 늘 함께 보는 [자주 쓰는 것] 20종이 골라져 있고, [도시ㆍ군계획시설] · [토지] 같은 단추로 묶음째 고르실 수도 있습니다.</p>
         </article>
         <article class="use">
           <h3>대상지 주변만 받을 때</h3>
-          <p>구역계 SHP 나 도면에서 뽑은 DXF 를 넣으시면 그 범위에 걸치는 것만 받습니다. 경계에 걸친 것이 잘리지 않도록 주변 1km · 5km 까지 넓혀 받으실 수도 있습니다.</p>
+          <p>[구역계 설정]에 구역계 SHP 나 도면에서 뽑은 DXF 를 넣으시면 그 범위에 걸치는 것만 받습니다. 경계에 걸친 것이 잘리지 않도록 [받을 범위]를 [주변 1km 까지] · [주변 5km 까지]로 넓혀 받으실 수도 있습니다.</p>
         </article>
         <article class="use">
           <h3>연속지적도 SHP 와 토지특성정보가 필요할 때</h3>
@@ -210,7 +210,7 @@
         </article>
         <article class="use">
           <h3>행정구역 경계 SHP 를 구할 때</h3>
-          <p>시·도 · 시·군·구 · 읍·면·동 행정경계와 법정동 경계를 받습니다. 시·군·구 목록 맨 위의 '전체' 칸을 담으시면 시·도 하나를 한꺼번에 받으실 수 있습니다.</p>
+          <p>시·도 · 시·군·구 · 읍·면·동 행정경계와 법정동 경계를 받습니다. 시·군·구 목록 맨 위의 '서울특별시 전체' 같은 줄을 담으시면 시·도 하나를 한꺼번에 받으실 수 있습니다.</p>
         </article>
         <article class="use">
           <h3>QGIS 스타일을 그대로 쓰고 싶을 때</h3>
@@ -229,29 +229,29 @@
         <li class="step">
           <span class="n">01</span>
           <div>
-            <h3>받을 지역을 정합니다</h3>
-            <p>행정구역 · 구역계 · 사각형 좌표 가운데 고릅니다. 읍·면·동을 고르지 않으면 시·군·구 전체를 받습니다.</p>
+            <h3>1단계 · 받을 지역을 담습니다</h3>
+            <p>[행정구역] · [구역계 설정] · [사각형 좌표] 가운데 고릅니다. 행정구역은 목록에서 더블클릭해 담으며, 읍·면·동을 담지 않으면 시·군·구 전체를 받습니다.</p>
           </div>
         </li>
         <li class="step">
           <span class="n">02</span>
           <div>
-            <h3>받을 공간정보를 고릅니다</h3>
-            <p>[용도지역] · [자주 쓰는 것] 같은 단추로 한 번에 고르시거나, 목록에서 하나씩 고르십니다.</p>
+            <h3>2단계 · 받을 공간정보를 고릅니다</h3>
+            <p>처음에는 [자주 쓰는 것] 20종이 골라져 있습니다. [용도지역] · [토지] 같은 단추로 묶음째 고르시거나, 찾기 칸과 목록에서 하나씩 고르십니다.</p>
           </div>
         </li>
         <li class="step">
           <span class="n">03</span>
           <div>
-            <h3>좌표계와 글자 방식을 고릅니다</h3>
-            <p>좌표계는 EPSG:5186 과 5174 가운데 고르거나 둘 다 받고, 속성 글자는 CP949 와 UTF-8 가운데 고릅니다.</p>
+            <h3>3단계 · 좌표계와 저장할 곳을 정합니다</h3>
+            <p>[받을 좌표계]는 EPSG:5174 · EPSG:5186 가운데 고르거나 둘 다 켭니다. [나눠 담기]로 시·군·구별 · 읍·면·동별 폴더를 나누고, 속성 글자 인코딩은 [세부 설정]에서 바꿉니다.</p>
           </div>
         </li>
         <li class="step">
           <span class="n">04</span>
           <div>
-            <h3>저장 폴더를 정하고 [받기]를 누릅니다</h3>
-            <p>고르신 폴더 안에 지역 이름과 날짜로 된 폴더가 새로 만들어지고, 받는 동안의 상황은 진행 상황 칸에 쌓입니다.</p>
+            <h3>[받기]를 누릅니다</h3>
+            <p>저장 폴더 안 'HMS_브이월드 내려받기' 폴더에 '지역 이름_받은 날' 폴더가 만들어지고, 받는 동안의 상황은 창 아래 기록칸에 쌓입니다.</p>
           </div>
         </li>
       </ol>
@@ -270,7 +270,7 @@
         <dt>인터넷 연결</dt>
         <dd>필요합니다. 국토교통부 브이월드 오픈API 에서 자료를 받습니다.</dd>
         <dt>인증키</dt>
-        <dd>브이월드 인증키가 솔루션에 들어 있어 그대로 쓰시면 됩니다. 따로 발급받으신 키로 바꿔 넣으실 수도 있습니다.</dd>
+        <dd>오픈API 인증키가 솔루션에 들어 있어 그대로 쓰시면 됩니다. 따로 발급받으신 키는 3단계 [세부 설정]에서 바꿔 넣으실 수 있습니다.</dd>
         <dt>넣을 수 있는 구역계</dt>
         <dd>SHP(ZIP 꾸러미 그대로도 됩니다) · DXF</dd>
       </dl>
@@ -281,13 +281,23 @@
     <div class="wrap">
       <div class="head">
         <h2>실제 화면</h2>
-        <p>가상의 사업지(성수2지구 지구단위계획) 일대를 받을 지역으로 골라 찍은 화면입니다. 예전 화면이라 단추와 배치가 지금과 조금 다릅니다.</p>
+        <p>가상의 사업지(성수2지구 지구단위계획) 일대를 받을 지역으로 골라 찍은 화면입니다.</p>
       </div>
       <div class="shots">
         <figure class="shot">
-          <img src="../shots/vworld.png" width="760" height="1015" loading="lazy" decoding="async"
-               alt="프로그램 화면. 왼쪽에서 받을 지역 · 좌표계 · 저장 폴더를 고르고, 오른쪽 목록에서 용도지역 · 용도지구 · 도시계획시설 같은 연속주제도를 골라 담습니다.">
-          <figcaption>지역과 공간정보를 담고 [받기]를 누르면 고르신 자료를 한 폴더에 모아 저장합니다.</figcaption>
+          <img src="../shots/vworld.png" width="760" height="684" loading="lazy" decoding="async"
+               alt="1단계 화면. 단계 표시줄 아래에서 받을 지역을 행정구역으로 고르고, 시 · 도 칸의 서울특별시와 시 · 군 · 구 · 읍 · 면 · 동 두 목록, 담은 읍 · 면 · 동 배지 두 개(성동구 성수동1가 · 성동구 성수동2가)가 보이며 오른쪽 아래 [다음 단계로 ▶]가 진한 파랑입니다.">
+          <figcaption>1단계 · 받을 지역을 담는 화면으로, 목록에서 더블클릭한 읍·면·동이 아래에 배지로 쌓이고 읍·면·동을 담지 않으면 시·군·구 전체를 받습니다.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="../shots/vworld_2.png" width="760" height="684" loading="lazy" decoding="async"
+               alt="2단계 화면. 자주 쓰는 것 · 내 즐겨찾기 같은 빠른 단추 여덟 개와 찾기 칸, 모두 펴기 · 모두 접기 단추 아래로 용도지역 · 용도지구 목록이 펼쳐져 있고, 골라진 자료와 별이 채워진 즐겨찾기 넷이 보입니다.">
+          <figcaption>2단계 · 받을 공간정보를 고르는 화면으로, 처음에는 [자주 쓰는 것] 20종이 골라져 있고 오른쪽 끝의 i 로 자료 설명을, 별로 즐겨찾기를 다룹니다.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="../shots/vworld_3.png" width="760" height="684" loading="lazy" decoding="async"
+               alt="3단계 화면. 맨 위 참고용 안내 띠 아래로 받을 좌표계(EPSG:5174 · EPSG:5186), 저장 폴더와 나눠 담기(시·군·구별), 접힌 세부 설정 줄이 보이고 오른쪽 아래 [받기]가 진한 파랑입니다.">
+          <figcaption>3단계 · 좌표계와 저장할 곳을 정하는 화면으로, 받은 자료가 모일 폴더가 [나눠 담기] 아래에 미리 적혀 있고 [세부 설정]은 접힌 채 지금 값이 한 줄로 보입니다.</figcaption>
         </figure>
       </div>
     </div>
@@ -301,15 +311,15 @@
       <div class="faq">
         <div class="qa">
           <h3>브이월드 연속주제도를 한 종류씩 신청하지 않고 일괄 다운로드할 수 있나요?</h3>
-          <p>네. 받으실 주제도를 목록에서 여러 개 골라 [받기]를 한 번 누르시면, 고르신 것을 한 폴더에 모아 저장합니다.</p>
+          <p>네. 2단계에서 받으실 주제도를 여러 개 고르고 3단계에서 [받기]를 한 번 누르시면, 고르신 것을 '지역 이름_받은 날' 폴더 하나에 모아 저장합니다.</p>
         </div>
         <div class="qa">
           <h3>받은 용도지역 SHP 에 코드명도 들어 있나요?</h3>
-          <p>표준분류코드가 있는 자료에는 코드와 코드명이 채워져 있어, 코드를 따로 입력하지 않으셔도 됩니다. 칸 이름과 뜻은 함께 저장되는 설명 엑셀에서 보실 수 있습니다.</p>
+          <p>표준분류코드가 있는 자료에는 맨 뒤에 '코드' · '코드명' 칸이 채워져 있어, 코드를 따로 입력하지 않으셔도 됩니다. 칸 이름과 뜻은 함께 저장되는 필드설명 엑셀에서 보실 수 있습니다.</p>
         </div>
         <div class="qa">
           <h3>좌표계는 무엇으로 받을 수 있나요?</h3>
-          <p>EPSG:5186(GRS80 중부원점)과 EPSG:5174(베셀 중부원점) 가운데 고르시거나 둘 다 받으실 수 있습니다. EPSG:5174 는 국토정보플랫폼 배포본과 같은 방식으로 옮겨 담으므로, 그 파일과 위치가 맞습니다.</p>
+          <p>3단계 [받을 좌표계]에서 EPSG:5174(중부원점 1985 수정 · 베셀)와 EPSG:5186(중부원점 2010 · GRS80) 가운데 고르시거나 둘 다 받으실 수 있으며, 처음 값은 EPSG:5174 입니다. EPSG:5174 는 국토정보플랫폼 배포본과 같은 방식으로 옮겨 담으므로, 그 파일과 위치가 맞습니다.</p>
         </div>
         <div class="qa">
           <h3>받는 데 시간이 얼마나 걸리나요?</h3>
@@ -399,11 +409,13 @@
         <li><a href="dxf-merge.html"><span class="o-no">S-03</span><span class="o-name">CAD 도면 병합</span><span class="o-flow">도곽별 DXF · DWG → 하나로 합쳐진 DXF</span></a></li>
         <li><a href="building-register.html"><span class="o-no">S-04</span><span class="o-name">건축물대장 조서 작성</span><span class="o-flow">건축물대장 PDF → 시트가 나뉜 엑셀 한 장</span></a></li>
         <li><a href="realty-price.html"><span class="o-no">S-05</span><span class="o-name">부동산 공시가격 조회 · 수집</span><span class="o-flow">소재지 · 지번 또는 엑셀 → 연도별 공시가격이 붙은 엑셀</span></a></li>
-        <li><a href="thematic-attribute.html"><span class="o-no">S-06</span><span class="o-name">주제도 SHP 속성 코드 입력</span><span class="o-flow">연속주제도 DBF · SHP → 코드가 채워진 SHP 세트</span></a></li>
+        <li><a href="thematic-attribute.html"><span class="o-no">S-06</span><span class="o-name">주제도 SHP 속성 코드 입력</span><span class="o-flow">연속주제도 SHP · DBF · ZIP → 코드가 채워진 SHP 세트</span></a></li>
         <li><a href="ppt-image.html"><span class="o-no">S-07</span><span class="o-name">PPT 이미지 맞춰 넣기</span><span class="o-flow">이미지 파일 → 열어 둔 파워포인트에 같은 자리 · 같은 크기로</span></a></li>
         <li><span class="cur" aria-current="page"><span class="o-no">S-08</span><span class="o-name">브이월드 공간정보 내려받기</span><span class="o-flow">행정구역 또는 구역계 → 코드까지 채워진 SHP</span></span></li>
         <li><a href="geocoder.html"><span class="o-no">S-09</span><span class="o-name">지오코딩 (PNU·주소·좌표 변환)</span><span class="o-flow">주소 · PNU · 좌표가 든 엑셀 → 채워진 엑셀과 필지 SHP · DXF</span></a></li>
         <li><a href="land-schedule.html"><span class="o-no">S-10</span><span class="o-name">편입토지조서 만들기</span><span class="o-flow">구역계 SHP · DXF 와 지적 파일 → 구역계별 편입토지조서 엑셀</span></a></li>
+        <li><a href="topo-ortho-download.html"><span class="o-no">S-11</span><span class="o-name">수치지형도·정사영상 받기</span><span class="o-flow">범위 → 받을 도엽 목록과 CAD · QGIS 에서 바로 쓰는 수치지형도</span></a></li>
+        <li><a href="urban-plan-map.html"><span class="o-no">S-12</span><span class="o-name">도시·군관리계획도 만들기</span><span class="o-flow">구역계 또는 행정구역 → 관리계획도 DWG 와 QGIS 파일</span></a></li>
       </ul>
     </div>
   </section>

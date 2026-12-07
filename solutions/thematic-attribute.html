@@ -64,9 +64,9 @@
       "mainEntity": [
         { "@type": "Question", "name": "연속주제도 코드명은 MNUM 으로 어떻게 찾나요?", "acceptedAnswer": { "@type": "Answer", "text": "MNUM 의 21~26번째 글자에 든 여섯 자리 표준분류코드(예: UQS118)를 읽어 코드표에서 이름을 찾습니다. 찾은 코드와 이름은 코드 칸과 코드명 칸에 적고, 칸이 없으면 새로 만듭니다." } },
         { "@type": "Question", "name": "코드표에 없는 코드가 나오면 어떻게 되나요?", "acceptedAnswer": { "@type": "Answer", "text": "그 줄은 코드만 적고 코드명 칸은 비워 두며, 그런 줄이 몇 건인지 완료 창과 작업 기록에 알려 드립니다. MNUM 칸이 없어 코드를 하나도 찾지 못한 파일은 실패로 알리고 결과에 넣지 않습니다." } },
-        { "@type": "Question", "name": "용도지역 코드표가 개정되면 어떻게 하나요?", "acceptedAnswer": { "@type": "Answer", "text": "화면에 내장 코드표의 기준일이 적혀 있습니다. 더 새 표가 필요하면 '사용자 분류코드 엑셀 사용' 을 고르고 코드와 코드명 열이 든 엑셀(.xlsx)을 지정하시면 그 표로 채웁니다." } },
+        { "@type": "Question", "name": "용도지역 코드표가 개정되면 어떻게 하나요?", "acceptedAnswer": { "@type": "Answer", "text": "화면에 내장 코드표의 기준일이 적혀 있습니다. 더 새 표가 필요하면 [사용자 엑셀] 을 고르고 코드와 코드명 열이 든 엑셀(.xlsx)을 지정하시면 그 표로 채웁니다." } },
         { "@type": "Question", "name": "QGIS 에서 열어도 DBF 에 채운 코드명 한글이 깨지지 않나요?", "acceptedAnswer": { "@type": "Answer", "text": "원본의 글자 방식(CP949 또는 UTF-8)을 따라 적고 .cpg 파일에도 그 방식을 남겨, GIS 프로그램에서 한글이 바르게 보이게 합니다." } },
-        { "@type": "Question", "name": "원본 파일은 바뀌나요?", "acceptedAnswer": { "@type": "Answer", "text": "바뀌지 않습니다. 결과는 새로 만든 폴더에 담기고, 처리하지 못한 세트는 결과 폴더와 다시 묶은 ZIP 에 넣지 않습니다." } }
+        { "@type": "Question", "name": "원본 파일은 바뀌나요?", "acceptedAnswer": { "@type": "Answer", "text": "바뀌지 않습니다. 결과는 저장 위치 안에 새로 만든 'HMS_주제도 속성 코드_날짜' 폴더에 담기고, 같은 날 다시 하면 끝에 _2 · _3 을 붙인 새 폴더를 만들어 앞 결과도 그대로 둡니다. 처리하지 못한 세트는 결과 폴더와 다시 묶은 ZIP 에 넣지 않습니다." } }
       ]
     }
   ]
@@ -175,14 +175,14 @@
       <div class="io-grid">
         <div>
           <div class="k">넣는 것</div>
-          <div class="v">연속주제도 DBF · SHP ZIP</div>
+          <div class="v">연속주제도 SHP · DBF · ZIP</div>
           <p class="n">SHP 를 고르면 같은 이름의 DBF 를 찾아 넣고, ZIP 안에 든 ZIP 도 풀어서 처리합니다.</p>
         </div>
         <div class="arrow" aria-hidden="true">→</div>
         <div>
           <div class="k">나오는 것</div>
           <div class="v">코드가 채워진 SHP 세트</div>
-          <p class="n">코드 칸과 코드명 칸을 채우고, 칸이 없으면 새로 만들어 넣습니다.</p>
+          <p class="n">코드 칸과 코드명 칸을 채우고(칸이 없으면 새로 만들어), 'HMS_주제도 속성 코드_날짜' 폴더에 세트로 담습니다.</p>
         </div>
       </div>
     </section>
@@ -210,7 +210,7 @@
         </article>
         <article class="use">
           <h3>개정된 코드표로 바꿔 쓰기</h3>
-          <p>담아 둔 코드표의 기준일이 화면에 적혀 있어, 더 새 표가 필요하면 분류코드 엑셀을 골라 그 표로 채웁니다.</p>
+          <p>담아 둔 코드표의 기준일이 화면에 적혀 있어, 더 새 표가 필요하면 [사용자 엑셀] 을 고르고 분류코드 엑셀을 지정해 그 표로 채웁니다.</p>
         </article>
       </div>
     </div>
@@ -226,28 +226,28 @@
           <span class="n">01</span>
           <div>
             <h3>분류코드를 확인합니다</h3>
-            <p>기본은 기준일이 함께 적힌 내장 분류코드이며, 다른 표를 쓰시려면 '사용자 분류코드 엑셀 사용' 을 고르고 엑셀을 지정합니다.</p>
+            <p>처음에는 기준일이 함께 적힌 내장 분류코드가 골라져 있으며, 다른 표를 쓰시려면 [사용자 엑셀] 을 고르고 [엑셀 선택] 으로 엑셀을 지정합니다.</p>
           </div>
         </li>
         <li class="step">
           <span class="n">02</span>
           <div>
             <h3>입력 파일을 담습니다</h3>
-            <p>[파일 추가]로 고르거나 창 안으로 끌어다 놓으며, 저장 위치가 비어 있으면 원본이 있는 폴더가 들어갑니다.</p>
+            <p>[파일 추가] 로 고르거나 창 안으로 끌어다 놓으며, [저장 위치] 에는 담은 파일이 있는 폴더가 들어갑니다.</p>
           </div>
         </li>
         <li class="step">
           <span class="n">03</span>
           <div>
             <h3>출력 방식을 고릅니다</h3>
-            <p>결과를 한 폴더에 모을지 세트마다 폴더를 나눌지 고르고, 원하시면 ZIP 으로 다시 묶습니다.</p>
+            <p>[한 폴더에 모아 저장] · [세트별 폴더에 저장] 가운데 고르고, 넣은 ZIP 을 다시 묶으시려면 [ZIP 으로 다시 압축] 을 켭니다.</p>
           </div>
         </li>
         <li class="step">
           <span class="n">04</span>
           <div>
-            <h3>[속성 코드 입력 실행]을 누릅니다</h3>
-            <p>끝나면 몇 건을 처리했는지, 코드표에 없어 코드명을 채우지 못한 줄이 몇 건인지 알려 드리고 결과 폴더를 엽니다.</p>
+            <h3>[속성 코드 입력] 을 누릅니다</h3>
+            <p>끝나면 'HMS_주제도 속성 코드_날짜' 결과 폴더를 열고, 몇 건을 처리했는지와 코드표에 없어 코드명을 채우지 못한 줄이 몇 건인지 완료 창에 알려 드립니다.</p>
           </div>
         </li>
       </ol>
@@ -279,9 +279,9 @@
       </div>
       <div class="shots">
         <figure class="shot">
-          <img src="../shots/thematic.png" width="760" height="723" loading="lazy" decoding="async"
-               alt="주제도 속성 코드 입력 창. 내장 분류코드 사용이 골라져 있고, 입력 파일 목록에 도시지역 · 관리지역 · 경관지구 · 국토계획구역 연속주제도 파일 네 개가 담겨 있습니다.">
-          <figcaption>파일을 담고 [속성 코드 입력 실행]을 누르면 코드 · 코드명이 채워진 세트가 새 폴더에 나옵니다.</figcaption>
+          <img src="../shots/thematic.png" width="760" height="702" loading="lazy" decoding="async"
+               alt="주제도 속성 코드 입력 창. 분류코드는 내장이 골라져 있고, 입력 파일 목록에 연속주제도 ZIP 여섯 개가 담겨 [속성 코드 입력] 단추가 진한 파랑으로 바뀌어 있습니다.">
+          <figcaption>파일을 담고 [속성 코드 입력] 을 누르면 코드 · 코드명이 채워진 세트가 'HMS_주제도 속성 코드_날짜' 폴더에 나옵니다.</figcaption>
         </figure>
       </div>
     </div>
@@ -303,7 +303,7 @@
         </div>
         <div class="qa">
           <h3>용도지역 코드표가 개정되면 어떻게 하나요?</h3>
-          <p>화면에 내장 코드표의 기준일이 적혀 있습니다. 더 새 표가 필요하면 '사용자 분류코드 엑셀 사용' 을 고르고 코드와 코드명 열이 든 엑셀(.xlsx)을 지정하시면 그 표로 채웁니다.</p>
+          <p>화면에 내장 코드표의 기준일이 적혀 있습니다. 더 새 표가 필요하면 [사용자 엑셀] 을 고르고 코드와 코드명 열이 든 엑셀(.xlsx)을 지정하시면 그 표로 채웁니다.</p>
         </div>
         <div class="qa">
           <h3>QGIS 에서 열어도 DBF 에 채운 코드명 한글이 깨지지 않나요?</h3>
@@ -311,7 +311,7 @@
         </div>
         <div class="qa">
           <h3>원본 파일은 바뀌나요?</h3>
-          <p>바뀌지 않습니다. 결과는 새로 만든 폴더에 담기고, 처리하지 못한 세트는 결과 폴더와 다시 묶은 ZIP 에 넣지 않습니다.</p>
+          <p>바뀌지 않습니다. 결과는 저장 위치 안에 새로 만든 'HMS_주제도 속성 코드_날짜' 폴더에 담기고, 같은 날 다시 하면 끝에 _2 · _3 을 붙인 새 폴더를 만들어 앞 결과도 그대로 둡니다. 처리하지 못한 세트는 결과 폴더와 다시 묶은 ZIP 에 넣지 않습니다.</p>
         </div>
       </div>
     </div>
@@ -328,7 +328,7 @@
       <div class="books">
         <div class="book">
           <h3>주제도 SHP 속성 코드 입력 사용 안내서</h3>
-          <p>파일 담기부터 실행까지 화면 순서대로, 그리고 도시계획시설(교통시설) 자료에 코드와 코드명이 채워진 결과 표를 담았습니다.</p>
+          <p>분류코드 고르기부터 [속성 코드 입력] 까지 화면 순서대로, 그리고 도시계획시설(교통시설) 자료에 코드와 코드명이 채워진 결과 표를 담았습니다.</p>
           <a class="book-dl" href="../guides/solution-thematic-shp.pdf" data-dl="guide-thematic">PDF 내려받기</a>
         </div>
         <div class="book">
@@ -398,11 +398,13 @@
         <li><a href="dxf-merge.html"><span class="o-no">S-03</span><span class="o-name">CAD 도면 병합</span><span class="o-flow">도곽별 DXF · DWG → 하나로 합쳐진 DXF</span></a></li>
         <li><a href="building-register.html"><span class="o-no">S-04</span><span class="o-name">건축물대장 조서 작성</span><span class="o-flow">건축물대장 PDF → 시트가 나뉜 엑셀 한 장</span></a></li>
         <li><a href="realty-price.html"><span class="o-no">S-05</span><span class="o-name">부동산 공시가격 조회 · 수집</span><span class="o-flow">소재지 · 지번 또는 엑셀 → 연도별 공시가격이 붙은 엑셀</span></a></li>
-        <li><span class="cur" aria-current="page"><span class="o-no">S-06</span><span class="o-name">주제도 SHP 속성 코드 입력</span><span class="o-flow">연속주제도 DBF · SHP → 코드가 채워진 SHP 세트</span></span></li>
+        <li><span class="cur" aria-current="page"><span class="o-no">S-06</span><span class="o-name">주제도 SHP 속성 코드 입력</span><span class="o-flow">연속주제도 SHP · DBF · ZIP → 코드가 채워진 SHP 세트</span></span></li>
         <li><a href="ppt-image.html"><span class="o-no">S-07</span><span class="o-name">PPT 이미지 맞춰 넣기</span><span class="o-flow">이미지 파일 → 열어 둔 파워포인트에 같은 자리 · 같은 크기로</span></a></li>
         <li><a href="vworld-download.html"><span class="o-no">S-08</span><span class="o-name">브이월드 공간정보 내려받기</span><span class="o-flow">행정구역 또는 구역계 → 코드까지 채워진 SHP</span></a></li>
         <li><a href="geocoder.html"><span class="o-no">S-09</span><span class="o-name">지오코딩 (PNU·주소·좌표 변환)</span><span class="o-flow">주소 · PNU · 좌표가 든 엑셀 → 채워진 엑셀과 필지 SHP · DXF</span></a></li>
         <li><a href="land-schedule.html"><span class="o-no">S-10</span><span class="o-name">편입토지조서 만들기</span><span class="o-flow">구역계 SHP · DXF 와 지적 파일 → 구역계별 편입토지조서 엑셀</span></a></li>
+        <li><a href="topo-ortho-download.html"><span class="o-no">S-11</span><span class="o-name">수치지형도·정사영상 받기</span><span class="o-flow">범위 → 받을 도엽 목록과 CAD · QGIS 에서 바로 쓰는 수치지형도</span></a></li>
+        <li><a href="urban-plan-map.html"><span class="o-no">S-12</span><span class="o-name">도시·군관리계획도 만들기</span><span class="o-flow">구역계 또는 행정구역 → 관리계획도 DWG 와 QGIS 파일</span></a></li>
       </ul>
     </div>
   </section>
