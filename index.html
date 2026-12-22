@@ -1131,14 +1131,14 @@
 
         <article class="sheet">
           <div class="sheet-no">S-12</div>
-          <div class="sheet-title"><a class="sheet-name" href="solutions/urban-plan-map.html"><h3>도시·군관리계획도 만들기</h3></a><span class="ver">v1.2</span></div>
+          <div class="sheet-title"><a class="sheet-name" href="solutions/urban-plan-map.html"><h3>도시·군관리계획도 만들기</h3></a><span class="ver">v1.3</span></div>
           <div class="flow">
             <div class="cell"><div class="k">넣는 것</div><div class="v">구역계(SHP · ZIP · DXF) 또는 행정구역</div></div>
             <div class="arrow" aria-hidden="true">→</div>
             <div class="cell"><div class="k">나오는 것</div><div class="v">관리계획도 · 연속지적도 DWG, QGIS 파일(GPKG + QGZ)</div></div>
           </div>
           <p class="why">구역계나 행정구역을 정하면 연속주제도 · 연속지적도 · 수치지형도를 모아 도시·군관리계획도를 CAD 도면(DWG)과 QGIS 파일로 만듭니다. 색 · 무늬 · 도장은 도시·군관리계획수립지침의 1/5,000 표시기준을 따릅니다.</p>
-          <p class="need">AutoCAD 2018 이상(LT 제외) · 인터넷 연결</p>
+          <p class="need">인터넷 연결 · DWG&nbsp;는 AutoCAD 2018 이상(LT 제외), 없으면 DXF</p>
           <a class="more" href="solutions/urban-plan-map.html" aria-label="도시·군관리계획도 만들기 자세히 보기">자세히 보기 →</a>
         </article>
       </div>
@@ -1392,6 +1392,14 @@
       </div>
 
       <div class="news" id="news-list">
+        <div class="item">
+          <time datetime="2026-12-22">2026-12-22</time>
+          <div>
+            <h4>도시·군관리계획도 만들기 1.3<span class="new">근거 있는 번호만 표기 · 도로 시점 ○ 종점 △ · 도장 크기 · 색감</span></h4>
+            <p>시설 · 도로 번호는 근거가 충분한 경우에만 표기하고, 확인되지 않은 번호는 공란으로 둡니다. 공란은 결정 조서를 참고하여 보완해 주세요. 시설 도장(도시계획시설 · 하천 · 철도)은 기본으로 생성하지 않으며, 4단계에서 [시설 도장도 만들기]를 선택하면 생성합니다. 지자체 제공 자료가 아니면 시설 번호가 다를 수 있기 때문입니다. 1.2 로 만든 폴더를 이어서 작업할 때 시설 도장이 필요하면 이 항목을 선택해 주세요.</p>
+            <p style="margin-top:8px">도로 양 끝에 시점 ○ · 종점 △ 기호를 도로 폭에 맞춰 표시하고, 도로 번호 원은 도로 중앙부의 빈 위치에 배치합니다. 시설 도장은 해당 시설 부지 안에 배치하고, 여러 조각으로 나뉜 녹지 띠는 연결된 묶음에 하나만 표시합니다. 도장 크기(60~120%)와 색감(기본 · 부드럽게)을 선택할 수 있으며, 좌표계 정보가 없는 구역계 파일은 육지 위치에 맞는 좌표계를 자동으로 적용합니다.</p>
+          </div>
+        </div>
         <div class="item">
           <time datetime="2026-12-09">2026-12-09</time>
           <div>
